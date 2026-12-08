@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<title>Suivi des élèves · Mouallimatii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bree+Serif&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Mouallimatii · Suivi des élèves — même identité que le site : papier damassé, onglet bordeaux, Bree Serif, pinceau rouge.
+   Outil de gestion : synthèse d'abord, détail ensuite. Thème clair unique, comme le site. */
+:root{
+  color-scheme:light;
+  --wine:#7A2A2F; --wine-d:#5E1A1C; --wine-x:#3E0C0D; --red:#A40606; --red-l:#DB3F3F;
+  --paper:#F8F8F8; --card:#FFFFFF; --soft:#FBF0EF; --soft2:#F6E4E2;
+  --ink:#4A1E21; --muted:#86595C; --line:rgba(122,42,47,.16); --line2:rgba(122,42,47,.32);
+  --ok:#2F6B43; --ok-bg:#E5F2E8; --warn:#9A5B00; --warn-bg:#FCEFD9; --bad:#B42318; --bad-bg:#FBE4E1;
+  --f-title:"Bree Serif",Georgia,"Times New Roman",serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-ar:"Amiri","Traditional Arabic","Arabic Typesetting",serif;
+  --ease:cubic-bezier(.16,1,.3,1); --r:22px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 .95rem/1.55 var(--f-body);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 12% 8%,rgba(122,42,47,.05),transparent 40%),radial-gradient(circle at 90% 30%,rgba(122,42,47,.04),transparent 35%)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+h1,h2,h3,h4,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+[lang="ar"]{font-family:var(--f-ar);font-weight:700}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+
+/* En-tête */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:76px}
+.tab{justify-self:center;align-self:start;display:grid;place-items:center;width:200px;height:84px;border-radius:0 0 100px 100px / 0 0 60px 60px;background:linear-gradient(180deg,#8A3338,#6E2929 55%,#5F2023);color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(94,26,28,.18)}
+.tab span{font-size:2rem;line-height:1.3}
+.pill{display:flex;align-items:center;gap:2px;padding:4px;border:1.5px solid var(--wine);border-radius:999px;background:#fff;width:max-content}
+.pill.right{justify-self:end}
+.pill a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--wine);font-weight:500;font-size:.9rem;transition:background-color .2s,color .2s;white-space:nowrap}
+.pill a:hover{background:var(--soft)}
+.pill a[aria-current="page"]{background:var(--wine);color:#fff}
+.burger{display:none}
+.mnav{display:none}
+
+/* Barre de titre de page */
+.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:34px 0 22px}
+.pagehead .k{display:block;font-family:var(--f-ar);font-weight:700;font-size:1.6rem;line-height:1.5;color:var(--wine)}
+.pagehead h1{font-family:var(--f-title);font-weight:400;font-size:clamp(1.9rem,1.4rem + 1.8vw,2.7rem);line-height:1.1;color:var(--wine)}
+.pagehead p{color:var(--muted);margin-top:6px;max-width:44rem}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* Boutons et champs */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--wine);background:#fff;color:var(--wine);font-weight:600;font-size:.92rem;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .2s var(--ease),color .2s,transform .15s,box-shadow .2s}
+.btn:hover{background:var(--soft)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.fill{background:var(--wine);color:#fff}
+.btn.fill:hover{background:var(--wine-d);border-color:var(--wine-d);box-shadow:0 8px 20px rgba(122,42,47,.22)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:.85rem}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.ghost:hover{background:var(--soft)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.danger:hover{background:var(--bad-bg)}
+label{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:600;color:var(--wine)}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;padding:0 14px;font-size:.95rem;font-weight:400;color:var(--ink)}
+textarea{padding:12px 14px;min-height:96px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px rgba(122,42,47,.14)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.search{position:relative;min-width:240px;flex:1}
+.search input{padding-left:42px;border-radius:999px}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--soft2);gap:2px}
+.seg button{border:0;background:transparent;min-height:34px;padding:0 12px;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--wine);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.seg button.p[aria-pressed="true"]{background:var(--ok);color:#fff}
+.seg button.a[aria-pressed="true"]{background:var(--bad);color:#fff}
+.seg button.r[aria-pressed="true"]{background:var(--warn);color:#fff}
+
+/* Cartes */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;min-width:0}
+.card h2,.card h3{font-family:var(--f-title);font-weight:400;color:var(--wine)}
+.card h2{font-size:1.35rem;line-height:1.2}
+.card h3{font-size:1.1rem}
+.card .sub{color:var(--muted);font-size:.85rem}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:20px;min-width:0}
+
+/* Indicateurs */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpi span{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi b{font-family:var(--f-title);font-weight:400;font-size:2.2rem;line-height:1.1;color:var(--wine);font-variant-numeric:tabular-nums}
+.kpi small{color:var(--muted);font-size:.82rem}
+.kpi.alert b{color:var(--bad)}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0 10px;border-radius:999px;font-size:.75rem;font-weight:600;background:var(--soft2);color:var(--wine);white-space:nowrap}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.bad{background:var(--bad-bg);color:var(--bad)}
+.badge.mute{background:#EEE;color:#666}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+
+/* Tableaux */
+.tbl{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 14px;background:var(--soft);white-space:nowrap}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:middle}
+tr.click{cursor:pointer;transition:background-color .15s}
+tr.click:hover{background:var(--soft)}
+td.r,th.r{text-align:right}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--wine);color:#fff;font-weight:700;font-size:.85rem}
+.who b{display:block;color:var(--ink);font-weight:600}
+.who small{display:block;color:var(--muted);font-size:.8rem}
+
+/* Alertes */
+.alerts{display:flex;flex-direction:column;gap:10px}
+.alert{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--bad-bg);color:var(--ink);text-decoration:none;border:1px solid transparent;transition:border-color .2s}
+.alert:hover{border-color:var(--bad)}
+.alert.warn{background:var(--warn-bg)}
+.alert .ic{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;color:var(--bad);font-weight:700}
+.alert.warn .ic{color:var(--warn)}
+.alert b{display:block;font-weight:600}
+.alert small{color:var(--muted)}
+
+/* Fiche élève */
+.profile{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.profile .av{width:64px;height:64px;font-size:1.3rem}
+.profile h2{font-size:1.7rem}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.subtabs button{border:1.5px solid transparent;background:transparent;min-height:40px;padding:0 16px;border-radius:999px;color:var(--muted);font-weight:600;cursor:pointer}
+.subtabs button:hover{color:var(--wine);background:var(--soft)}
+.subtabs button[aria-selected="true"]{border-color:var(--wine);color:var(--wine);background:#fff}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:130px 1fr 54px;gap:12px;align-items:center;font-size:.88rem}
+.bar .track{height:10px;border-radius:99px;background:var(--soft2);overflow:hidden}
+.bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--wine),var(--red-l));transition:width .6s var(--ease)}
+.bar .fill.low{background:linear-gradient(90deg,#C2410C,var(--bad))}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;color:var(--wine)}
+.chart svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fact{padding:14px;border-radius:16px;background:var(--soft);text-align:center}
+.fact b{display:block;font-family:var(--f-title);font-weight:400;font-size:1.6rem;color:var(--wine);font-variant-numeric:tabular-nums}
+.fact span{font-size:.8rem;color:var(--muted)}
+.hint{font-size:.8rem;color:var(--muted);font-weight:400}
+
+/* Aperçu e-mail */
+.mail{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.mail-h{padding:14px 18px;background:var(--soft);font-size:.86rem;display:grid;gap:4px}
+.mail-h b{color:var(--wine)}
+.mail-b{padding:18px;white-space:pre-wrap;font-size:.92rem;line-height:1.6}
+.att{display:inline-flex;align-items:center;gap:10px;margin:0 18px 18px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:.85rem}
+.att i{width:30px;height:36px;border-radius:4px;background:var(--bad);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.62rem;font-weight:700}
+
+/* Vides et états */
+.empty{text-align:center;padding:40px 20px;color:var(--muted);border:1.5px dashed var(--line2);border-radius:var(--r);background:rgba(255,255,255,.6)}
+.empty b{display:block;font-family:var(--f-title);font-weight:400;font-size:1.3rem;color:var(--wine);margin-bottom:6px}
+.empty .btn{margin-top:16px}
+.gate{max-width:560px;margin:80px auto;text-align:center;padding:40px 28px}
+.gate .ar{font-size:3rem;line-height:1.4;color:var(--wine)}
+.gate h1{font-family:var(--f-title);font-weight:400;color:var(--wine);font-size:1.8rem;margin:8px 0 10px}
+.gate p{color:var(--muted)}
+.loading{display:flex;align-items:center;justify-content:center;gap:12px;padding:80px 0;color:var(--muted)}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--soft2);border-top-color:var(--wine);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Fenêtres */
+.overlay{position:fixed;inset:0;z-index:70;background:rgba(62,12,13,.45);display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 30px) max(16px,env(safe-area-inset-right,0px)) 30px max(16px,env(safe-area-inset-left,0px));overflow-y:auto;animation:fade .2s ease-out}
+.modal{width:min(760px,100%);background:#fff;border-radius:26px;box-shadow:0 30px 70px rgba(0,0,0,.3);animation:pop .3s var(--ease)}
+.modal.sm{width:min(460px,100%)}
+.modal-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 24px 0}
+.modal-h h2{font-family:var(--f-title);font-weight:400;font-size:1.45rem;color:var(--wine)}
+.modal-b{padding:20px 24px;display:flex;flex-direction:column;gap:16px}
+.modal-f{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:0 24px 22px}
+.x{width:40px;height:40px;border-radius:50%;border:0;background:transparent;font-size:1.5rem;color:var(--wine);cursor:pointer}
+.x:hover{background:var(--soft)}
+.err{color:var(--bad);font-size:.84rem;font-weight:600;min-height:1.2em}
+.rows{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;padding-right:4px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--soft)}
+.row .who b{font-size:.9rem}
+.row-ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.row input.note{width:84px;min-height:38px;text-align:center}
+.row input.com{width:200px;min-height:38px}
+.chk{flex-direction:row;align-items:center;gap:8px;font-weight:500;color:var(--ink);font-size:.82rem}
+.chk input{width:18px;height:18px;min-height:0;accent-color:var(--wine)}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+
+/* Notifications */
+.toasts{position:fixed;z-index:90;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(92vw,520px)}
+.toast{pointer-events:auto;background:var(--wine-x);color:#fff;padding:12px 18px;border-radius:14px;font-size:.9rem;box-shadow:0 14px 30px rgba(0,0,0,.25);animation:pop .3s var(--ease)}
+.toast.bad{background:var(--bad)}
+
+footer{margin-top:60px;padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--wine)}
+
+/* Tablette */
+@media (max-width:1060px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pill a{padding:0 10px;font-size:.84rem}
+  .tab{width:160px;height:72px}.tab span{font-size:1.7rem}
+}
+/* Mobile */
+@media (max-width:820px){
+  .top-in{grid-template-columns:1fr auto 1fr;min-height:66px}
+  .pill{display:none}
+  .tab{grid-column:2;width:150px;height:66px}
+  .burger{display:grid;place-items:center;grid-column:3;justify-self:end;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--wine);background:#fff;cursor:pointer;position:relative}
+  .burger i{position:absolute;left:14px;right:14px;height:2px;border-radius:2px;background:var(--wine);transition:transform .2s,opacity .15s}
+  .burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:22px}.burger i:nth-child(3){top:28px}
+  .burger[aria-expanded="true"] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .mnav{display:flex;flex-direction:column;gap:2px;position:absolute;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));top:calc(100% + 6px);padding:8px;border-radius:22px;background:#fff;border:1.5px solid var(--wine);box-shadow:0 20px 40px rgba(94,26,28,.2);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility 0s linear .2s}
+  .mnav.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .mnav a{display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:14px;color:var(--wine);text-decoration:none;font-weight:500}
+  .mnav a[aria-current="page"]{background:var(--wine);color:#fff}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:14px}.kpi b{font-size:1.8rem}
+  .grid2,.grid3,.facts{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .row-ctrl{justify-content:flex-start}
+  .row input.com{width:100%}
+  .bar{grid-template-columns:96px 1fr 46px}
+  .tools .btn{flex:1}
+  .hide-m{display:none}
+  .modal-b,.modal-h,.modal-f{padding-left:18px;padding-right:18px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Connexion */
+.login{max-width:440px;margin:70px auto;padding:36px 30px;display:flex;flex-direction:column;gap:16px;text-align:left}
+.login .ar{text-align:center;font-size:3rem;line-height:1.4;color:var(--wine)}
+.login h1{font-family:var(--f-title);font-weight:400;color:var(--wine);font-size:1.8rem;text-align:center}
+.login > p{color:var(--muted);text-align:center}
+.pw{position:relative}
+.pw input{padding-right:96px}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--wine);font-weight:600;font-size:.82rem;cursor:pointer;padding:8px 10px;border-radius:10px}
+.pw button:hover{background:var(--soft)}
+.linkbtn{border:0;background:none;color:var(--wine);font-weight:600;text-decoration:underline;cursor:pointer;padding:6px;align-self:center}
+.ok-msg{color:var(--ok);font-size:.86rem;font-weight:600;min-height:1.2em}
+.steps{text-align:left;margin:16px 0 0;padding-left:20px;color:var(--ink)}
+.steps li{margin:6px 0}
+.who-chip{font-weight:600;color:var(--wine)}
+.status-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:.9rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <nav class="pill left" aria-label="Suivi">
+      <a href="#tableau" data-r="tableau">Tableau de bord</a><a href="#eleves" data-r="eleves">Élèves</a><a href="#notes" data-r="notes">Notes</a>
+    </nav>
+    <a class="tab" href="#tableau" aria-label="Mouallimatii, tableau de bord"><span lang="ar">مُعَلِّمَتِي</span></a>
+    <nav class="pill right" aria-label="Suivi, suite">
+      <a href="#presences" data-r="presences">Présences</a><a href="#devoirs" data-r="devoirs">Devoirs</a><a href="#reglages" data-r="reglages">Réglages</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Menu">
+    <a href="#tableau" data-r="tableau">Tableau de bord</a><a href="#eleves" data-r="eleves">Élèves</a><a href="#notes" data-r="notes">Notes</a>
+    <a href="#presences" data-r="presences">Présences</a><a href="#devoirs" data-r="devoirs">Devoirs</a><a href="#reglages" data-r="reglages">Réglages</a>
+    <a href="#" data-act="logout">Se déconnecter</a>
+  </nav>
+</header>
+
+<main class="wrap" id="view" aria-live="polite">
+  <div class="loading"><span class="spin"></span>Chargement du suivi…</div>
+</main>
+
+<footer><div class="wrap"><span>Mouallimatii · Suivi des élèves · données confidentielles<span id="acct" hidden> · connectée : <span class="who-chip" id="who-chip"></span> · <button type="button" class="linkbtn" data-act="logout" style="padding:0">Se déconnecter</button></span></span><a href="index.html">← Retour au site Mouallimatii</a></div></footer>
+<div id="modal-root"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script type="module">
+/* ============================================================
+   CONFIGURATION À COMPLÉTER (voir le guide de mise en place)
+   ============================================================ */
+// 1. Firebase : Paramètres du projet > Vos applications > Configuration du SDK
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+// 2. EmailJS (facultatif) : envoi automatique des e-mails depuis la boîte de l'enseignante
+const EMAILJS = {
+  publicKey: "",          // Account > General > Public Key
+  serviceId: "",          // Email Services > Service ID
+  templateId: "",         // Email Templates > Template ID (message sans pièce jointe)
+  templateIdAvecPdf: ""   // Template ID du modèle avec la pièce jointe « bilan_pdf » (facultatif)
+};
+const FIREBASE_SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
+const EMAILJS_SDK = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js";
+/* ============================================================
+   Données de référence (contenu du site, pas des données d'élèves)
+   ============================================================ */
+const FORMATIONS = ["Alphabétisation arabe","An-Nouraaniyyah","Fluidification de la lecture","Méthode de Médine, tome 1","Méthode de Médine, tome 2","Grammaire simplifiée","Les Mutun de la grammaire","Al Arabiyya Bayna Yadayk, tome 1","Al Arabiyya Bayna Yadayk, tome 2"];
+const DEFAULTS = {matieres:["Lecture","Écriture","Grammaire","Vocabulaire","Expression orale","Tajwid"], seuilAbsences:3, seuilMoyenne:10, seuilDevoirs:2, enseignante:"", signature:"L'équipe Mouallimatii"};
+const MODELES_BASE = [
+  {id:"m-bilan", nom:"Envoi du bilan", sujet:"Votre bilan de progression · {formation}", corps:"Bonjour {prenom},\n\nVous trouverez ci-joint votre bilan de progression pour la formation {formation}.\n\nVotre moyenne générale est de {moyenne}/20 et votre taux de présence de {presence}.\n\nN'hésitez pas à me poser vos questions lors du prochain cours.\n\n{signature}", joindre:true},
+  {id:"m-absences", nom:"Absences répétées", sujet:"Vos dernières absences · {formation}", corps:"Bonjour {prenom},\n\nJ'ai remarqué {absences} absence(s) ces dernières semaines. J'espère que tout va bien.\n\nPour ne pas prendre de retard, je vous propose de revoir ensemble les notions travaillées. Dites-moi ce qui vous conviendrait.\n\n{signature}", joindre:false},
+  {id:"m-devoirs", nom:"Devoirs à rendre", sujet:"Devoirs à rendre · {formation}", corps:"Bonjour {prenom},\n\nIl reste {devoirs_non_rendus} devoir(s) à me rendre :\n{liste_devoirs}\n\nPrenez le temps qu'il faut, et n'hésitez pas si une consigne n'est pas claire.\n\n{signature}", joindre:false},
+  {id:"m-encourage", nom:"Encouragements", sujet:"Bravo pour vos progrès !", corps:"Bonjour {prenom},\n\nJe tenais à vous féliciter pour votre travail en {formation}. Vos efforts se voient, continuez ainsi !\n\n{signature}", joindre:false},
+  {id:"m-libre", nom:"Message libre", sujet:"", corps:"Bonjour {prenom},\n\n\n\n{signature}", joindre:false},
+];
+const COLS = ["eleves","evaluations","seances","devoirs","bilans","modeles","envois"];
+
+/* ============================================================
+   Outils
+   ============================================================ */
+const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const isoLocal = (d=new Date()) => { const z=d.getTimezoneOffset()*60000; return new Date(d-z).toISOString().slice(0,10); };
+const daysAgo = n => isoLocal(new Date(Date.now()-n*864e5));
+const fmtDate = s => s ? new Date(s+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}) : '—';
+const fmtShort = s => s ? new Date(s+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'}) : '—';
+const n1 = v => (v==null || isNaN(v)) ? '—' : (Math.round(v*10)/10).toLocaleString('fr-FR');
+const pct = v => (v==null || isNaN(v)) ? '—' : Math.round(v*100) + ' %';
+const fullName = e => `${e.prenom||''} ${e.nom||''}`.trim();
+const initials = e => ((e.prenom||'?')[0] + (e.nom||'')[0]||'').toUpperCase();
+const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const avg = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
+const frList = a => a.length < 2 ? (a[0]||'') : a.slice(0,-1).join(', ') + ' et ' + a[a.length-1];
+const wavg = a => { const w=a.reduce((s,x)=>s+x.w,0); return w ? a.reduce((s,x)=>s+x.v*x.w,0)/w : null; };
+
+/* ============================================================
+   État
+   ============================================================ */
+const S = {eleves:[],evaluations:[],seances:[],devoirs:[],bilans:[],modeles:[],envois:[], reglages:{...DEFAULTS}, loaded:new Set(), mode:'boot'};
+const UI = {formation:'', q:'', statut:'actives', fiche:'apercu', drafts:{}, mails:{}};
+let db = null;
+/* Téléchargement direct d'un fichier généré dans la page */
+const dl = { save: async ({filename, data}) => {
+  const blob = data instanceof Blob ? data : new Blob([data], {type: filename.endsWith('.json') ? 'application/json' : 'application/octet-stream'});
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000); return {status: 'saved'};
+} };
+
+/* ============================================================
+   Démarrage et accès
+   ============================================================ */
+let fb = null, auth = null, fs = null, currentUser = null, unsubs = [];
+async function boot(){
+  if(!FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.projectId) return gate('setup');
+  try{
+    const [a, b, c] = await Promise.all(['firebase-app.js','firebase-auth.js','firebase-firestore.js'].map(f => import(FIREBASE_SDK + f)));
+    fb = {...a, ...b, ...c};
+  }catch(e){ return gate('offline'); }
+  const app = fb.initializeApp(FIREBASE_CONFIG);
+  auth = fb.getAuth(app); fs = fb.getFirestore(app); db = makeDb();
+  fb.onAuthStateChanged(auth, user => { currentUser = user; stopListening(); if(user) startApp(); else gate('login'); });
+}
+/* Accès Firestore, avec la même interface que le reste de la page */
+function makeDb(){
+  const ref = (c, id) => fb.doc(fs, c, id);
+  return {
+    collection: c => ({
+      doc: id => ({ set: d => fb.setDoc(ref(c, id), d), delete: () => fb.deleteDoc(ref(c, id)) }),
+      onSnapshot: (next, err) => fb.onSnapshot(fb.collection(fs, c), s => next({docs: s.docs.map(d => ({id: d.id, data: () => d.data()}))}), err)
+    }),
+    doc: path => { const [c, id] = path.split('/'); return {
+      set: d => fb.setDoc(ref(c, id), d),
+      onSnapshot: (next, err) => fb.onSnapshot(ref(c, id), d => next({exists: d.exists(), data: () => d.data()}), err)
+    }; }
+  };
+}
+function startApp(){
+  S.mode = 'app'; S.loaded = new Set(); COLS.forEach(c => S[c] = []); S.reglages = {...DEFAULTS};
+  $$('.pill,.burger').forEach(el => el.style.visibility = '');
+  $('#who-chip').textContent = currentUser.email || ''; $('#acct').hidden = false;
+  render();
+  COLS.forEach(c => unsubs.push(db.collection(c).onSnapshot(snap => {
+    S[c] = snap.docs.map(d => ({id: d.id, ...d.data()})); S.loaded.add(c); schedule();
+  }, dbError)));
+  unsubs.push(db.doc('reglages/classe').onSnapshot(d => { S.reglages = {...DEFAULTS, ...(d.exists ? d.data() : {})}; S.loaded.add('reglages'); schedule(); }, dbError));
+  S.dossiers = null;
+  unsubs.push(db.collection('dossiers').onSnapshot(snap => { S.dossiers = snap.docs.map(d => ({id: d.id, ...d.data()})); scheduleSync(); }, dbError));
+}
+function stopListening(){ unsubs.forEach(u => { try{ u(); }catch(e){} }); unsubs = []; }
+let deniedShown = false;
+function dbError(e){
+  if(e && e.code === 'permission-denied'){ stopListening(); if(!deniedShown){ deniedShown = true; gate('denied'); setTimeout(() => deniedShown = false, 500); } return; }
+  toast("Les données n'ont pas pu être chargées. Vérifiez votre connexion internet.", true);
+}
+function gate(kind){
+  S.mode = 'gate'; closeModal(); closeMenu();
+  $$('.pill,.burger').forEach(el => el.style.visibility = 'hidden');
+  $('#acct').hidden = kind !== 'denied';
+  const logo = '<div class="ar" lang="ar">مُعَلِّمَتِي</div>';
+  if(kind === 'login'){
+    $('#view').innerHTML = `<form class="card login" id="login-form" novalidate>${logo}<h1>Espace enseignante</h1><p>Connectez-vous pour accéder au suivi des élèves.</p>
+      <label for="lg-mail">Adresse e-mail<input id="lg-mail" type="email" autocomplete="username" required></label>
+      <label for="lg-pw">Mot de passe<span class="pw"><input id="lg-pw" type="password" autocomplete="current-password" required><button type="button" id="lg-show" aria-pressed="false">Afficher</button></span></label>
+      <p class="err" id="lg-err" role="alert"></p><p class="ok-msg" id="lg-ok" role="status"></p>
+      <button class="btn fill" type="submit" id="lg-btn">Se connecter</button>
+      <button class="linkbtn" type="button" id="lg-forgot">Mot de passe oublié ?</button></form>`;
+    $('#lg-mail').focus();
+    return;
+  }
+  const msg = {
+    setup:["Configuration à terminer", `La page n'est pas encore reliée à Firebase. Ouvrez <b>suivi.html</b> et collez la configuration de votre projet Firebase dans <b>FIREBASE_CONFIG</b>, en haut du script. Les étapes sont dans le guide de mise en place.`],
+    offline:["Connexion impossible", "Les outils de connexion n'ont pas pu se charger. Vérifiez votre connexion internet puis rechargez la page."],
+    denied:["Accès réservé à l'enseignante", `Le compte <b>${esc(currentUser && currentUser.email || '')}</b> n'a pas accès au suivi des élèves. Connectez-vous avec le compte de l'enseignante.<br><br><button class="btn fill" data-act="logout">Changer de compte</button>`]
+  }[kind];
+  $('#view').innerHTML = `<div class="card gate">${logo}<h1>${msg[0]}</h1><p>${msg[1]}</p></div>`;
+}
+let pending = false;
+function schedule(){ if(pending) return; pending = true; requestAnimationFrame(()=>{ pending = false; render(); }); scheduleSync(); }
+
+/* ============================================================
+   Espace élève : un dossier personnel par élève (collection « dossiers »,
+   un document par adresse e-mail). Chaque élève ne peut lire que le sien.
+   ============================================================ */
+const mailKey = m => String(m || '').trim().toLowerCase();
+function hashStr(str){ let h = 2166136261; for(let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+function buildDossier(e){
+  const m = moyennes(e.id), p = presencesOf(e.id), b = S.bilans.find(x => x.id === e.id);
+  const notes = S.evaluations.filter(ev => ev.notes && ev.notes[e.id]).map(ev => { const n = ev.notes[e.id];
+    return {date: ev.date || '', titre: ev.titre || '', matiere: ev.matiere || '', sur: ev.sur || 20, coef: ev.coef || 1, note: typeof n.note === 'number' ? n.note : null, absente: !!n.absente, appreciation: n.appreciation || ''}; })
+    .sort((a, c) => a.date.localeCompare(c.date));
+  const devoirs = S.devoirs.filter(d => Array.isArray(d.cible) && d.cible.includes(e.id)).map(d => { const r = (d.rendus || {})[e.id] || {};
+    return {titre: d.titre || '', matiere: d.matiere || '', consigne: d.consigne || '', donneLe: d.donneLe || '', echeance: d.echeance || '', statut: r.statut || 'attendu', commentaire: r.commentaire || ''}; })
+    .sort((a, c) => c.echeance.localeCompare(a.echeance));
+  return JSON.parse(JSON.stringify({
+    prenom: e.prenom || '', nom: e.nom || '', formation: e.formation || '', niveau: e.niveau || '',
+    enseignante: S.reglages.enseignante || '', seuilMoyenne: S.reglages.seuilMoyenne,
+    moyenne: m.generale, parMatiere: Object.fromEntries(Object.entries(m.parMatiere).map(([k, x]) => [k, {moy: x.moy, n: x.n}])),
+    notes, devoirs,
+    presences: p.rows.map(r => ({date: r.s.date, formation: r.s.formation, statut: r.statut, justifie: !!r.justifie, commentaire: r.commentaire || ''})),
+    bilan: b && b.partage ? {periode: b.periode || '', pointsForts: b.pointsForts || '', difficultes: b.difficultes || '', appreciation: b.appreciation || '', objectifs: b.objectifs || '', updatedAt: b.updatedAt || null} : null
+  }));
+}
+let syncT = null, syncing = false, syncWarned = false;
+function scheduleSync(){ clearTimeout(syncT); syncT = setTimeout(syncDossiers, 1200); }
+async function syncDossiers(){
+  if(syncing){ scheduleSync(); return; }
+  if(S.mode !== 'app' || !S.dossiers || S.loaded.size < COLS.length + 1) return;
+  syncing = true;
+  try{
+    const want = new Map();
+    sortedEleves(S.eleves).forEach(e => { const k = mailKey(e.email); if(k && k.includes('@') && !k.includes('/')) want.set(k, e); });
+    for(const [k, e] of want){
+      const data = buildDossier(e), h = hashStr(JSON.stringify(data)), cur = S.dossiers.find(x => x.id === k);
+      if(cur && cur.hash === h) continue;
+      await db.collection('dossiers').doc(k).set({...data, hash: h, majLe: Date.now()});
+    }
+    for(const x of S.dossiers) if(!want.has(x.id)) await db.collection('dossiers').doc(x.id).delete();
+  }catch(err){ if(!syncWarned){ syncWarned = true; toast("Les espaces élèves n'ont pas pu être mis à jour. Vérifiez les règles Firebase (collection « dossiers »).", true); } }
+  finally{ syncing = false; }
+}
+
+/* Écriture */
+async function put(col, id, data){
+  try{ await db.collection(col).doc(id).set(data); return true; }
+  catch(e){ toast(e && e.code === 'permission-denied' ? "Ce compte n'a pas le droit de modifier les données." : e && e.code === 'resource-exhausted' ? "Le quota gratuit de Firebase est atteint pour aujourd'hui. Réessayez demain." : "L'enregistrement n'a pas abouti. Vérifiez votre connexion et réessayez.", true); return false; }
+}
+async function del(col, id){
+  try{ await db.collection(col).doc(id).delete(); return true; }
+  catch(e){ toast("La suppression n'a pas abouti. Réessayez.", true); return false; }
+}
+function toast(msg, bad=false){
+  const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = msg;
+  $('#toasts').appendChild(t); setTimeout(()=>t.remove(), 4200);
+}
+
+/* ============================================================
+   Calculs
+   ============================================================ */
+const eleve = id => S.eleves.find(e => e.id === id);
+const actives = () => S.eleves.filter(e => e.statut !== 'archivee');
+const inFormation = (list) => UI.formation ? list.filter(e => e.formation === UI.formation) : list;
+const sortedEleves = list => [...list].sort((a,b)=>fullName(a).localeCompare(fullName(b),'fr'));
+
+function notesOf(eid){
+  return S.evaluations.filter(ev => ev.notes && ev.notes[eid] && typeof ev.notes[eid].note === 'number' && !ev.notes[eid].absente)
+    .map(ev => ({ev, v: ev.notes[eid].note / (ev.sur||20) * 20, w: ev.coef||1, appreciation: ev.notes[eid].appreciation||'', date: ev.date, matiere: ev.matiere}))
+    .sort((a,b)=> (a.date||'').localeCompare(b.date||''));
+}
+function moyennes(eid){
+  const ns = notesOf(eid), par = {};
+  ns.forEach(n => { (par[n.matiere] ||= []).push(n); });
+  const parMatiere = Object.fromEntries(Object.entries(par).map(([m,a]) => [m, {moy: wavg(a), n: a.length}]));
+  return {notes: ns, parMatiere, generale: wavg(ns)};
+}
+function presencesOf(eid, since=null){
+  const rows = S.seances.filter(s => s.entries && s.entries[eid] && (!since || s.date >= since))
+    .map(s => ({s, ...s.entries[eid]})).sort((a,b)=> (b.s.date||'').localeCompare(a.s.date||''));
+  const c = {present:0, absent:0, retard:0, justif:0};
+  rows.forEach(r => { c[r.statut] = (c[r.statut]||0) + 1; if(r.statut==='absent' && r.justifie) c.justif++; });
+  let streak = 0; for(const r of rows){ if(r.statut === 'absent') streak++; else break; }
+  const total = rows.length;
+  return {rows, ...c, total, taux: total ? (c.present + c.retard)/total : null, streak};
+}
+function devoirsOf(eid){
+  const t = isoLocal();
+  return S.devoirs.filter(d => Array.isArray(d.cible) && d.cible.includes(eid)).map(d => {
+    const r = (d.rendus||{})[eid] || {};
+    let etat = r.statut || 'attendu';
+    if(etat === 'attendu' && d.echeance && d.echeance < t) etat = 'non_rendu';
+    return {d, r, etat};
+  }).sort((a,b)=> (b.d.echeance||'').localeCompare(a.d.echeance||''));
+}
+function devoirStats(eid){
+  const l = devoirsOf(eid), c = {rendu:0, en_retard:0, non_rendu:0, attendu:0, dispense:0};
+  l.forEach(x => c[x.etat] = (c[x.etat]||0) + 1);
+  const dus = l.length - c.attendu - c.dispense;
+  return {list:l, ...c, total:l.length, dus, taux: dus ? (c.rendu + c.en_retard)/dus : null};
+}
+function alertesOf(e){
+  const R = S.reglages, out = [], p30 = presencesOf(e.id, daysAgo(30)), m = moyennes(e.id), d = devoirStats(e.id);
+  const absNJ = p30.absent - p30.justif;
+  if(absNJ >= R.seuilAbsences) out.push({lvl:'bad', t:`${absNJ} absences non justifiées sur 30 jours`, tab:'presences'});
+  else if(p30.streak >= 2) out.push({lvl:'bad', t:`${p30.streak} absences consécutives`, tab:'presences'});
+  if(p30.retard >= 3) out.push({lvl:'warn', t:`${p30.retard} retards sur 30 jours`, tab:'presences'});
+  if(m.notes.length >= 2 && m.generale < R.seuilMoyenne) out.push({lvl:'bad', t:`Moyenne de ${n1(m.generale)}/20, sous le seuil de ${R.seuilMoyenne}`, tab:'notes'});
+  if(m.notes.length >= 4){ const last = avg(m.notes.slice(-2).map(x=>x.v)), before = avg(m.notes.slice(0,-2).map(x=>x.v)); if(before - last >= 3) out.push({lvl:'warn', t:`Résultats en baisse (${n1(before)} → ${n1(last)})`, tab:'notes'}); }
+  if(d.non_rendu >= R.seuilDevoirs) out.push({lvl:'bad', t:`${d.non_rendu} devoirs non rendus`, tab:'devoirs'});
+  return out;
+}
+
+/* ============================================================
+   Rendu général
+   ============================================================ */
+function route(){ const h = (location.hash||'').slice(1); return h || 'tableau'; }
+function render(){
+  if(S.mode !== 'app') return;
+  const r = route();
+  const base = r.startsWith('eleve-') ? 'eleves' : r;
+  $$('[data-r]').forEach(a => { if(a.dataset.r === base) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  if(S.loaded.size < COLS.length + 1){ $('#view').innerHTML = '<div class="loading"><span class="spin"></span>Chargement du suivi…</div>'; return; }
+  const act = document.activeElement, keep = act && act.id && $('#view').contains(act) ? {id:act.id, s:act.selectionStart, e:act.selectionEnd} : null;
+  const y = scrollY;
+  let html;
+  if(r.startsWith('eleve-')) html = pageFiche(r.slice(6));
+  else html = ({tableau:pageTableau, eleves:pageEleves, notes:pageNotes, presences:pagePresences, devoirs:pageDevoirs, reglages:pageReglages}[r] || pageTableau)();
+  $('#view').innerHTML = html;
+  if(keep){ const el = document.getElementById(keep.id); if(el){ el.focus({preventScroll:true}); try{ if(keep.s!=null) el.setSelectionRange(keep.s, keep.e); }catch(e){} } }
+  window.scrollTo(0, y);
+}
+addEventListener('hashchange', ()=>{ UI.fiche = UI.fiche || 'apercu'; window.scrollTo(0,0); closeMenu(); render(); });
+
+const formationSelect = (id, val, all=true) => `<select id="${id}">${all?`<option value="">Toutes les formations</option>`:''}${FORMATIONS.map(f=>`<option ${f===val?'selected':''}>${esc(f)}</option>`).join('')}</select>`;
+const head = (ar, title, sub, tools='') => `<div class="pagehead"><div><span class="k" lang="ar">${ar}</span><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="tools">${tools}</div></div>`;
+const who = e => `<div class="who"><span class="av">${esc(initials(e))}</span><div><b>${esc(fullName(e))}</b><small>${esc(e.formation||'')}</small></div></div>`;
+const etatBadge = etat => ({rendu:'<span class="badge ok">Rendu</span>', en_retard:'<span class="badge warn">Rendu en retard</span>', non_rendu:'<span class="badge bad">Non rendu</span>', attendu:'<span class="badge mute">À rendre</span>', dispense:'<span class="badge mute">Dispensée</span>'}[etat]);
+const statutBadge = s => ({present:'<span class="badge ok">Présente</span>', absent:'<span class="badge bad">Absente</span>', retard:'<span class="badge warn">En retard</span>'}[s] || '');
+const moyBadge = v => v==null ? '<span class="badge mute">Pas de note</span>' : `<span class="badge ${v < S.reglages.seuilMoyenne ? 'bad' : v < 14 ? '' : 'ok'} num">${n1(v)}/20</span>`;
+
+/* ============================================================
+   Tableau de bord
+   ============================================================ */
+function pageTableau(){
+  const list = inFormation(actives());
+  const tools = formationSelect('f-dash', UI.formation);
+  if(!S.eleves.length) return head('لوحة المتابعة','Tableau de bord','Vue d\'ensemble de la classe : résultats, assiduité, devoirs et élèves à suivre.') +
+    `<div class="empty"><b>Aucune élève enregistrée pour le moment</b>Ajoutez vos élèves pour commencer le suivi des notes, des présences et des devoirs.<br><button class="btn fill" data-act="new-eleve">Ajouter une élève</button></div>`;
+  const ids = new Set(list.map(e=>e.id));
+  const gens = list.map(e => moyennes(e.id).generale).filter(v => v != null);
+  const seances30 = S.seances.filter(s => s.date >= daysAgo(30));
+  let pres=0, tot=0; seances30.forEach(s => Object.entries(s.entries||{}).forEach(([k,v]) => { if(!ids.has(k)) return; tot++; if(v.statut !== 'absent') pres++; }));
+  let dus=0, rendus=0; list.forEach(e => { const d = devoirStats(e.id); dus += d.dus; rendus += d.rendu + d.en_retard; });
+  const alerts = list.map(e => ({e, a: alertesOf(e)})).filter(x => x.a.length).sort((a,b)=> b.a.length - a.a.length);
+  const mats = S.reglages.matieres.map(m => { const vals = list.map(e => moyennes(e.id).parMatiere[m]?.moy).filter(v => v != null); return {m, v: avg(vals), n: vals.length}; }).filter(x => x.n);
+  const t = isoLocal(), soon = S.devoirs.filter(d => d.echeance >= t && d.echeance <= daysAgo(-7) && (!UI.formation || d.formation === UI.formation)).sort((a,b)=>a.echeance.localeCompare(b.echeance));
+  const last = [...S.seances].filter(s => !UI.formation || s.formation === UI.formation).sort((a,b)=> b.date.localeCompare(a.date)).slice(0,5);
+  return head('لوحة المتابعة','Tableau de bord','Vue d\'ensemble de la classe : résultats, assiduité, devoirs et élèves à suivre.', tools) + `
+  <div class="kpis">
+    <div class="kpi"><span>Élèves actives</span><b>${list.length}</b><small>${UI.formation ? esc(UI.formation) : 'toutes formations'}</small></div>
+    <div class="kpi"><span>Moyenne de la classe</span><b>${n1(avg(gens))}</b><small>${gens.length} élève(s) notée(s), sur 20</small></div>
+    <div class="kpi"><span>Présence · 30 jours</span><b>${tot ? pct(pres/tot) : '—'}</b><small>${tot} présence(s) relevée(s)</small></div>
+    <div class="kpi ${alerts.length ? 'alert' : ''}"><span>À suivre</span><b>${alerts.length}</b><small>élève(s) avec une alerte</small></div>
+  </div>
+  <div class="layout">
+    <div class="stack">
+      <div class="card"><div class="cardhead"><div><h2>Élèves nécessitant une attention</h2><p class="sub">Absences, moyenne sous ${S.reglages.seuilMoyenne}/20, résultats en baisse, devoirs non rendus.</p></div></div>
+        ${alerts.length ? `<div class="alerts">${alerts.map(({e,a}) => `<a class="alert ${a.some(x=>x.lvl==='bad')?'':'warn'}" href="#eleve-${e.id}" data-tab="${a[0].tab}"><span class="ic">!</span><span><b>${esc(fullName(e))}</b><small>${a.map(x=>esc(x.t)).join(' · ')}</small></span></a>`).join('')}</div>` : `<div class="empty" style="padding:24px"><b>Aucune alerte</b>Toutes les élèves sont dans les clous. Les alertes apparaissent ici automatiquement.</div>`}
+      </div>
+      <div class="card"><div class="cardhead"><div><h2>Moyennes par matière</h2><p class="sub">Moyenne des élèves de la sélection, sur 20.</p></div></div>
+        ${mats.length ? `<div class="bars">${mats.map(x => `<div class="bar"><span>${esc(x.m)}</span><div class="track"><div class="fill ${x.v < S.reglages.seuilMoyenne ? 'low' : ''}" style="width:${x.v/20*100}%"></div></div><b>${n1(x.v)}</b></div>`).join('')}</div>` : `<p class="sub">Les moyennes s'afficheront après la première évaluation.</p>`}
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><div class="cardhead"><h2>Devoirs · 7 prochains jours</h2></div>
+        ${soon.length ? `<div class="alerts">${soon.map(d => { const tot=(d.cible||[]).length, ok=(d.cible||[]).filter(id => ['rendu','en_retard'].includes((d.rendus||{})[id]?.statut)).length; return `<a class="alert warn" href="#devoirs" data-devoir="${d.id}"><span class="ic">✎</span><span><b>${esc(d.titre)}</b><small>${fmtShort(d.echeance)} · ${esc(d.formation)} · ${ok}/${tot} rendus</small></span></a>`; }).join('')}</div>` : `<p class="sub">Aucune date limite cette semaine.</p>`}
+      </div>
+      <div class="card"><div class="cardhead"><h2>Derniers appels</h2><a class="btn sm" href="#presences">Faire l'appel</a></div>
+        ${last.length ? `<div class="alerts">${last.map(s => { const v=Object.values(s.entries||{}); const ab=v.filter(x=>x.statut==='absent').length, re=v.filter(x=>x.statut==='retard').length; return `<div class="alert warn" style="background:var(--soft)"><span class="ic">✓</span><span><b>${fmtDate(s.date)} · ${esc(s.formation)}</b><small>${v.length - ab - re} présente(s) · ${ab} absente(s) · ${re} retard(s)</small></span></div>`; }).join('')}</div>` : `<p class="sub">Aucun appel enregistré.</p>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   Élèves
+   ============================================================ */
+function pageEleves(){
+  const q = UI.q.trim().toLowerCase();
+  let list = S.eleves.filter(e => UI.statut === 'toutes' || (UI.statut === 'archivees' ? e.statut === 'archivee' : e.statut !== 'archivee'));
+  list = sortedEleves(inFormation(list)).filter(e => !q || fullName(e).toLowerCase().includes(q) || `${e.nom} ${e.prenom}`.toLowerCase().includes(q));
+  const tools = `<button class="btn fill" data-act="new-eleve">+ Ajouter une élève</button>`;
+  const filters = `<div class="tools" style="margin-bottom:16px">
+    <label class="search" for="q-eleves"><span class="sr">Rechercher une élève</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q-eleves" type="search" placeholder="Rechercher par nom ou prénom" value="${esc(UI.q)}"></label>
+    <div style="min-width:220px">${formationSelect('f-eleves', UI.formation)}</div>
+    <div class="seg" role="group" aria-label="Statut">${[['actives','Actives'],['archivees','Archivées'],['toutes','Toutes']].map(([v,l])=>`<button type="button" data-statut="${v}" aria-pressed="${UI.statut===v}">${l}</button>`).join('')}</div>
+  </div>`;
+  if(!S.eleves.length) return head('الطالبات','Élèves','Toutes les élèves enregistrées, leurs résultats et leur assiduité.', tools) + `<div class="empty"><b>Aucune élève enregistrée</b>Ajoutez votre première élève : prénom, nom, e-mail et formation suivie.<br><button class="btn fill" data-act="new-eleve">Ajouter une élève</button></div>`;
+  return head('الطالبات','Élèves', `${S.eleves.filter(e=>e.statut!=='archivee').length} élève(s) active(s). Cliquez sur une élève pour ouvrir sa fiche.`, tools) + filters + (list.length ? `
+  <div class="tbl"><table>
+    <thead><tr><th>Élève</th><th class="hide-m">Niveau</th><th class="r">Moyenne</th><th class="r hide-m">Présence</th><th class="r hide-m">Devoirs rendus</th><th>Suivi</th></tr></thead>
+    <tbody>${list.map(e => { const m=moyennes(e.id), p=presencesOf(e.id), d=devoirStats(e.id), a=alertesOf(e); return `<tr class="click" data-open="${e.id}" tabindex="0"><td>${who(e)}</td><td class="hide-m">${esc(e.niveau||'—')}</td><td class="r">${moyBadge(m.generale)}</td><td class="r num hide-m">${pct(p.taux)}</td><td class="r num hide-m">${d.dus ? `${d.rendu + d.en_retard}/${d.dus}` : '—'}</td><td>${e.statut==='archivee' ? '<span class="badge mute">Archivée</span>' : a.length ? `<span class="badge ${a.some(x=>x.lvl==='bad')?'bad':'warn'}"><span class="dot"></span>${a.length} alerte(s)</span>` : '<span class="badge ok">RAS</span>'}</td></tr>`; }).join('')}</tbody>
+  </table></div>` : `<div class="empty"><b>Aucune élève trouvée</b>Aucun résultat pour cette recherche ou ce filtre.</div>`);
+}
+
+/* ============================================================
+   Fiche individuelle
+   ============================================================ */
+function pageFiche(id){
+  const e = eleve(id);
+  if(!e) return `<div class="empty" style="margin-top:40px"><b>Élève introuvable</b>Cette fiche n'existe plus ou a été supprimée.<br><a class="btn" href="#eleves">Retour à la liste</a></div>`;
+  const tabs = [['apercu','Aperçu'],['notes','Notes'],['presences','Présences'],['devoirs','Devoirs'],['bilan','Bilan'],['contact','Contact']];
+  const body = ({apercu:ficheApercu, notes:ficheNotes, presences:fichePresences, devoirs:ficheDevoirs, bilan:ficheBilan, contact:ficheContact}[UI.fiche] || ficheApercu)(e);
+  return `<div class="pagehead"><div><a href="#eleves" class="btn ghost sm" style="margin-left:-12px">← Toutes les élèves</a></div></div>
+  <div class="card"><div class="cardhead" style="margin:0">
+    <div class="profile"><span class="av">${esc(initials(e))}</span><div><h2>${esc(fullName(e))}</h2><p class="sub">${esc(e.formation||'')}${e.niveau?' · '+esc(e.niveau):''}${e.dateInscription?' · inscrite le '+fmtDate(e.dateInscription):''}</p><p class="sub">${e.email?esc(e.email):'Pas d\'e-mail'}${e.telephone?' · '+esc(e.telephone):''}</p><p style="margin-top:6px">${e.email ? `<span class="badge ok"><span class="dot"></span>Espace élève ouvert pour ${esc(e.email)}</span>` : '<span class="badge mute">Pas d\'espace élève : ajoutez son e-mail</span>'}</p></div></div>
+    <div class="tools">${e.statut==='archivee'?'<span class="badge mute">Archivée</span>':''}<button class="btn sm" data-act="edit-eleve" data-id="${e.id}">Modifier</button><button class="btn sm fill" data-act="fiche-tab" data-tab="contact">Contacter</button></div>
+  </div>
+  <div class="subtabs" role="tablist">${tabs.map(([k,l]) => `<button type="button" role="tab" data-act="fiche-tab" data-tab="${k}" aria-selected="${UI.fiche===k}">${l}</button>`).join('')}</div>
+  ${body}</div>`;
+}
+function evoChart(e){
+  const ns = moyennes(e.id).notes; if(ns.length < 2) return `<p class="sub">La courbe d'évolution apparaît à partir de deux notes.</p>`;
+  const W=640, H=220, P={l:34,r:14,t:14,b:28}, iw=W-P.l-P.r, ih=H-P.t-P.b;
+  const X = i => P.l + (ns.length===1 ? iw/2 : i/(ns.length-1)*iw), Y = v => P.t + ih - v/20*ih;
+  let run=[], acc=[]; ns.forEach((n,i)=>{ acc.push(n); run.push(wavg(acc)); });
+  const path = a => a.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  const grid = [0,5,10,15,20].map(v => `<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(122,42,47,.12)"/><text x="${P.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#86595C">${v}</text>`).join('');
+  const seuil = `<line x1="${P.l}" x2="${W-P.r}" y1="${Y(S.reglages.seuilMoyenne)}" y2="${Y(S.reglages.seuilMoyenne)}" stroke="#B42318" stroke-dasharray="4 4" stroke-width="1"/>`;
+  const step = Math.max(1, Math.ceil(ns.length/6));
+  const labels = ns.map((n,i)=> i%step===0 || i===ns.length-1 ? `<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#86595C">${esc(fmtShort(n.date))}</text>` : '').join('');
+  const area = `${path(ns.map(n=>n.v))} L${X(ns.length-1)},${P.t+ih} L${X(0)},${P.t+ih} Z`;
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution des notes sur 20">
+    ${grid}${seuil}<path d="${area}" fill="rgba(122,42,47,.08)"/>
+    <path d="${path(ns.map(n=>n.v))}" fill="none" stroke="#7A2A2F" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="${path(run)}" fill="none" stroke="#DB3F3F" stroke-width="2" stroke-dasharray="6 4"/>
+    ${ns.map((n,i)=>`<circle cx="${X(i)}" cy="${Y(n.v)}" r="${i===ns.length-1?5:3.5}" fill="${i===ns.length-1?'#7A2A2F':'#fff'}" stroke="#7A2A2F" stroke-width="2"><title>${esc(n.ev.titre||n.matiere)} · ${n1(n.v)}/20</title></circle>`).join('')}${labels}
+  </svg><div class="legend"><span><i style="background:#7A2A2F"></i>Note de chaque évaluation (sur 20)</span><span><i style="background:#DB3F3F"></i>Moyenne cumulée</span><span><i style="background:#B42318;height:1px"></i>Seuil d'alerte</span></div></div>`;
+}
+function ficheApercu(e){
+  const m = moyennes(e.id), p = presencesOf(e.id), d = devoirStats(e.id), a = alertesOf(e);
+  return `<div class="kpis" style="margin-bottom:18px">
+    <div class="kpi"><span>Moyenne générale</span><b>${n1(m.generale)}</b><small>${m.notes.length} note(s), sur 20</small></div>
+    <div class="kpi"><span>Présence</span><b>${pct(p.taux)}</b><small>${p.absent} absence(s) · ${p.retard} retard(s)</small></div>
+    <div class="kpi"><span>Devoirs rendus</span><b>${d.dus ? `${d.rendu + d.en_retard}/${d.dus}` : '—'}</b><small>${d.non_rendu} non rendu(s)</small></div>
+    <div class="kpi ${a.length?'alert':''}"><span>Alertes</span><b>${a.length}</b><small>${a.length ? 'à surveiller' : 'aucune'}</small></div>
+  </div>
+  ${a.length ? `<div class="alerts" style="margin-bottom:18px">${a.map(x=>`<button type="button" class="alert ${x.lvl==='bad'?'':'warn'}" data-act="fiche-tab" data-tab="${x.tab}" style="text-align:left;cursor:pointer;font:inherit"><span class="ic">!</span><span><b>${esc(x.t)}</b><small>Voir le détail</small></span></button>`).join('')}</div>` : ''}
+  <div class="layout"><div class="card" style="border:0;padding:0"><h3 style="margin-bottom:12px">Évolution des résultats</h3>${evoChart(e)}</div>
+  <div class="card" style="border:0;padding:0"><h3 style="margin-bottom:12px">Par matière</h3>${Object.keys(m.parMatiere).length ? `<div class="bars">${Object.entries(m.parMatiere).map(([k,x])=>`<div class="bar"><span>${esc(k)}</span><div class="track"><div class="fill ${x.moy < S.reglages.seuilMoyenne?'low':''}" style="width:${x.moy/20*100}%"></div></div><b>${n1(x.moy)}</b></div>`).join('')}</div>` : '<p class="sub">Pas encore de note.</p>'}
+  ${e.besoins ? `<div style="margin-top:18px;padding:14px;border-radius:14px;background:var(--soft)"><b style="color:var(--wine);font-size:.85rem">Besoins particuliers</b><p style="margin-top:4px;white-space:pre-wrap">${esc(e.besoins)}</p></div>` : ''}</div></div>`;
+}
+function ficheNotes(e){
+  const m = moyennes(e.id), rows = [...S.evaluations].filter(ev => ev.notes && ev.notes[e.id]).sort((a,b)=> (b.date||'').localeCompare(a.date||''));
+  return `<div class="cardhead"><div><h3>Notes par matière et par évaluation</h3><p class="sub">Moyenne générale : <b class="num">${n1(m.generale)}/20</b>, pondérée par les coefficients.</p></div><a class="btn sm" href="#notes">Saisir une évaluation</a></div>
+  ${Object.keys(m.parMatiere).length ? `<div class="facts" style="margin-bottom:16px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${Object.entries(m.parMatiere).map(([k,x])=>`<div class="fact"><b>${n1(x.moy)}</b><span>${esc(k)} · ${x.n} note(s)</span></div>`).join('')}</div>` : ''}
+  ${rows.length ? `<div class="tbl"><table><thead><tr><th>Date</th><th>Évaluation</th><th>Matière</th><th class="r">Note</th><th class="r hide-m">Coef.</th><th>Appréciation</th></tr></thead><tbody>
+  ${rows.map(ev => { const n = ev.notes[e.id]; return `<tr><td class="num">${fmtDate(ev.date)}</td><td>${esc(ev.titre)}</td><td>${esc(ev.matiere)}</td><td class="r num">${n.absente ? '<span class="badge mute">Absente</span>' : `<b>${n1(n.note)}</b>/${ev.sur||20}`}</td><td class="r num hide-m">${ev.coef||1}</td><td>${esc(n.appreciation||'')}</td></tr>`; }).join('')}</tbody></table></div>` : `<div class="empty"><b>Aucune note</b>Les notes saisies dans « Notes » apparaissent ici.</div>`}`;
+}
+function fichePresences(e){
+  const p = presencesOf(e.id), p30 = presencesOf(e.id, daysAgo(30));
+  return `<div class="cardhead"><div><h3>Historique des présences</h3><p class="sub">Sur 30 jours : ${p30.absent} absence(s), dont ${p30.justif} justifiée(s), et ${p30.retard} retard(s).</p></div><a class="btn sm" href="#presences">Faire l'appel</a></div>
+  <div class="facts" style="margin-bottom:16px"><div class="fact"><b>${p.present}</b><span>présences</span></div><div class="fact"><b>${p.absent}</b><span>absences (${p.justif} justifiées)</span></div><div class="fact"><b>${p.retard}</b><span>retards</span></div></div>
+  ${p.streak >= 2 ? `<div class="alert" style="margin-bottom:16px"><span class="ic">!</span><span><b>${p.streak} absences consécutives</b><small>Pensez à prendre de ses nouvelles depuis l'onglet Contact.</small></span></div>` : ''}
+  ${p.rows.length ? `<div class="tbl"><table><thead><tr><th>Date</th><th>Séance</th><th>Statut</th><th>Commentaire</th></tr></thead><tbody>${p.rows.map(r => `<tr><td class="num">${fmtDate(r.s.date)}</td><td>${esc(r.s.formation)}</td><td>${statutBadge(r.statut)}${r.statut==='absent' && r.justifie ? ' <span class="badge">Justifiée</span>' : ''}</td><td>${esc(r.commentaire||'')}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty"><b>Aucun appel</b>Les présences relevées dans « Présences » apparaissent ici.</div>`}`;
+}
+function ficheDevoirs(e){
+  const d = devoirStats(e.id);
+  return `<div class="cardhead"><div><h3>Devoirs</h3><p class="sub">${d.rendu + d.en_retard} rendu(s) sur ${d.dus} à date · ${d.non_rendu} non rendu(s) · ${d.attendu} à venir.</p></div><a class="btn sm" href="#devoirs">Gérer les devoirs</a></div>
+  ${d.list.length ? `<div class="tbl"><table><thead><tr><th>Devoir</th><th>Date limite</th><th>Statut</th><th>Commentaire</th></tr></thead><tbody>${d.list.map(x => `<tr class="click" data-act="open-devoir" data-id="${x.d.id}"><td><b>${esc(x.d.titre)}</b><br><small class="sub">${esc(x.d.matiere||'')}</small></td><td class="num">${fmtDate(x.d.echeance)}</td><td>${etatBadge(x.etat)}</td><td>${esc(x.r.commentaire||'')}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty"><b>Aucun devoir</b>Les devoirs donnés à sa formation apparaissent ici.</div>`}`;
+}
+/* Bilan */
+function bilanAuto(e){
+  const m = moyennes(e.id), p = presencesOf(e.id), d = devoirStats(e.id);
+  const mats = Object.entries(m.parMatiere).sort((a,b)=> b[1].moy - a[1].moy);
+  const forts = mats.filter(([,x]) => x.moy >= 14).map(([k,x]) => `${k} (${n1(x.moy)}/20)`);
+  const diff = mats.filter(([,x]) => x.moy < 10).map(([k,x]) => `${k} (${n1(x.moy)}/20)`);
+  const pf = [], df = [];
+  if(forts.length) pf.push('Très bons résultats en ' + forts.join(', ') + '.');
+  if(p.taux != null && p.taux >= .9) pf.push('Assiduité exemplaire.');
+  if(d.taux != null && d.taux >= .9 && d.dus) pf.push('Travail personnel régulier : devoirs rendus.');
+  if(diff.length) df.push('À consolider : ' + diff.join(', ') + '.');
+  if(p.taux != null && p.taux < .8) df.push(`Assiduité à améliorer (${pct(p.taux)} de présence).`);
+  if(d.non_rendu) df.push(`${d.non_rendu} devoir(s) non rendu(s).`);
+  const obj = [];
+  if(diff.length) obj.push(`Atteindre 10/20 en ${frList(diff.map(x=>x.split(' (')[0]))}.`);
+  if(d.non_rendu) obj.push('Rendre chaque devoir avant la date limite.');
+  if(p.taux != null && p.taux < .9) obj.push('Assister à toutes les séances du mois.');
+  if(!obj.length && mats.length) obj.push('Maintenir ce niveau et viser la formation suivante.');
+  return {pointsForts: pf.join('\n'), difficultes: df.join('\n'), objectifs: obj.join('\n')};
+}
+function bilanData(e){
+  const saved = S.bilans.find(b => b.id === e.id) || {}, draft = UI.drafts[e.id] || {}, auto = bilanAuto(e);
+  const val = k => draft[k] ?? saved[k] ?? (k === 'appreciation' || k === 'periode' ? '' : auto[k]);
+  return {periode: val('periode'), pointsForts: val('pointsForts'), difficultes: val('difficultes'), appreciation: val('appreciation'), objectifs: val('objectifs'), saved, dirty: Object.keys(draft).length > 0};
+}
+function ficheBilan(e){
+  const b = bilanData(e), m = moyennes(e.id), p = presencesOf(e.id), d = devoirStats(e.id);
+  return `<div class="cardhead"><div><h3>Bilan individuel</h3><p class="sub">Les chiffres se calculent automatiquement. Les points forts, difficultés et objectifs sont proposés à partir des résultats : relisez-les et complétez avant d'enregistrer.</p></div>
+    <div class="tools"><button class="btn sm" data-act="bilan-reset" data-id="${e.id}">Recalculer les propositions</button><button class="btn sm" data-act="bilan-pdf" data-id="${e.id}">Télécharger le PDF</button><button class="btn sm fill" data-act="bilan-save" data-id="${e.id}" ${b.dirty?'':'disabled'}>Enregistrer</button></div></div>
+  <div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:18px">
+    <div class="fact"><b>${n1(m.generale)}</b><span>moyenne générale /20</span></div>
+    ${Object.entries(m.parMatiere).map(([k,x])=>`<div class="fact"><b>${n1(x.moy)}</b><span>${esc(k)}</span></div>`).join('')}
+    <div class="fact"><b>${p.present + p.retard}/${p.total}</b><span>séances suivies (${p.absent} abs., ${p.retard} ret.)</span></div>
+    <div class="fact"><b>${d.rendu + d.en_retard}/${d.dus}</b><span>devoirs rendus (${d.non_rendu} non rendus)</span></div>
+  </div>
+  <div class="grid2">
+    <label for="b-periode">Période du bilan<input id="b-periode" data-bilan="${e.id}" data-k="periode" placeholder="Ex. : 1er trimestre 2026-2027" value="${esc(b.periode)}"></label>
+    <span></span>
+    <label for="b-forts">Points forts<textarea id="b-forts" data-bilan="${e.id}" data-k="pointsForts">${esc(b.pointsForts)}</textarea></label>
+    <label for="b-diff">Difficultés<textarea id="b-diff" data-bilan="${e.id}" data-k="difficultes">${esc(b.difficultes)}</textarea></label>
+    <label for="b-appr">Appréciation de l'enseignante<textarea id="b-appr" data-bilan="${e.id}" data-k="appreciation" placeholder="Votre appréciation générale">${esc(b.appreciation)}</textarea></label>
+    <label for="b-obj">Objectifs de progression<textarea id="b-obj" data-bilan="${e.id}" data-k="objectifs">${esc(b.objectifs)}</textarea></label>
+  </div>
+  <label class="chk" for="b-partage" style="margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft)"><input type="checkbox" id="b-partage" data-bilan-share="${e.id}" ${b.saved.partage ? 'checked' : ''} ${e.email ? '' : 'disabled'}> ${e.email ? `Rendre ce bilan visible par ${esc(e.prenom)} dans son espace élève` : 'Ajoutez son e-mail pour pouvoir partager ce bilan dans son espace élève'}</label>
+  <p class="hint" style="margin-top:10px">${b.saved.updatedAt ? 'Dernier enregistrement : ' + new Date(b.saved.updatedAt).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'}) : 'Ce bilan n\'a pas encore été enregistré.'}${b.dirty ? ' · Modifications non enregistrées.' : ''}</p>`;
+}
+/* Contact */
+function allModeles(){ return [...MODELES_BASE, ...S.modeles.map(m => ({...m, perso:true}))]; }
+function varsFor(e){
+  const m = moyennes(e.id), p = presencesOf(e.id), p30 = presencesOf(e.id, daysAgo(30)), d = devoirStats(e.id);
+  const nr = d.list.filter(x => x.etat === 'non_rendu');
+  return {prenom: e.prenom||'', nom: e.nom||'', formation: e.formation||'', moyenne: n1(m.generale), presence: pct(p.taux), absences: String(p30.absent), devoirs_non_rendus: String(nr.length),
+    liste_devoirs: nr.length ? nr.map(x => `• ${x.d.titre} (date limite : ${fmtDate(x.d.echeance)})`).join('\n') : '• aucun', signature: [S.reglages.enseignante, S.reglages.signature].filter(Boolean).join('\n')};
+}
+const fill = (t, v) => String(t||'').replace(/\{(\w+)\}/g, (m,k) => k in v ? v[k] : m);
+function mailState(e){
+  if(!UI.mails[e.id]){ const t = MODELES_BASE[0]; UI.mails[e.id] = {modele:t.id, sujet:t.sujet, corps:t.corps, joindre:t.joindre, step:'edit'}; }
+  return UI.mails[e.id];
+}
+function ficheContact(e){
+  const ms = mailState(e), v = varsFor(e), sujet = fill(ms.sujet, v), corps = fill(ms.corps, v);
+  if(!e.email) return `<div class="empty"><b>Aucune adresse e-mail</b>Ajoutez l'e-mail de ${esc(e.prenom)} dans sa fiche pour pouvoir la contacter.<br><button class="btn fill" data-act="edit-eleve" data-id="${e.id}">Ajouter son e-mail</button></div>`;
+  const hist = S.envois.filter(x => x.eleveId === e.id).sort((a,b)=> (b.date||'').localeCompare(a.date||'')).slice(0,6);
+  return `<div class="layout">
+  <div class="stack">
+    <div class="cardhead" style="margin:0"><div><h3>Écrire à ${esc(e.prenom)}</h3><p class="sub">Les mots entre accolades, comme {prenom} ou {moyenne}, sont remplacés automatiquement.</p></div></div>
+    <label for="m-modele">Modèle<select id="m-modele" data-mail="${e.id}">${allModeles().map(t=>`<option value="${t.id}" ${t.id===ms.modele?'selected':''}>${esc(t.nom)}${t.perso?' (personnel)':''}</option>`).join('')}</select></label>
+    <label for="m-sujet">Objet<input id="m-sujet" data-mail="${e.id}" data-k="sujet" value="${esc(ms.sujet)}"></label>
+    <label for="m-corps">Message<textarea id="m-corps" data-mail="${e.id}" data-k="corps" style="min-height:220px">${esc(ms.corps)}</textarea></label>
+    <label class="chk" for="m-joindre"><input type="checkbox" id="m-joindre" data-mail="${e.id}" data-k="joindre" ${ms.joindre?'checked':''}> Joindre le bilan en PDF</label>
+    <div class="tools"><button class="btn sm" data-act="mail-save-model" data-id="${e.id}">Enregistrer comme modèle</button>${S.modeles.some(t=>t.id===ms.modele)?`<button class="btn sm danger" data-act="mail-del-model" data-id="${ms.modele}">Supprimer ce modèle</button>`:''}</div>
+  </div>
+  <div class="stack">
+    <h3>Aperçu avant envoi</h3>
+    <div class="mail"><div class="mail-h"><span>À : <b>${esc(fullName(e))}</b> &lt;${esc(e.email)}&gt;</span><span>Objet : <b>${esc(sujet) || '<i>(sans objet)</i>'}</b></span></div>
+      <div class="mail-b">${esc(corps)}</div>
+      ${ms.joindre ? `<div class="att"><i>PDF</i><span>${esc(pdfName(e))}</span></div>` : ''}</div>
+    <button class="btn fill" data-act="mail-send" data-id="${e.id}" ${sujet.trim() && corps.trim() ? '' : 'disabled'}>Envoyer à ${esc(e.prenom)}</button>
+    ${hist.length ? `<div><h3 style="margin:8px 0">Derniers messages</h3><div class="alerts">${hist.map(h=>`<div class="alert warn" style="background:var(--soft)"><span class="ic">✉</span><span><b>${esc(h.sujet)}</b><small>${new Date(h.date).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'})} · ${h.mode==='envoye'?'envoyé':'préparé pour la messagerie'}${h.pdf?' · bilan PDF joint':''}</small></span></div>`).join('')}</div></div>` : ''}
+  </div></div>`;
+}
+
+/* ============================================================
+   Notes
+   ============================================================ */
+function pageNotes(){
+  const list = [...S.evaluations].filter(ev => !UI.formation || ev.formation === UI.formation).sort((a,b)=> (b.date||'').localeCompare(a.date||''));
+  const tools = `<div style="min-width:220px">${formationSelect('f-notes', UI.formation)}</div><button class="btn fill" data-act="new-eval">+ Nouvelle évaluation</button>`;
+  return head('الدرجات','Notes','Toutes les évaluations, par matière. Les moyennes des élèves se mettent à jour automatiquement.', tools) + (list.length ? `
+  <div class="tbl"><table><thead><tr><th>Date</th><th>Évaluation</th><th class="hide-m">Formation</th><th>Matière</th><th class="r">Moyenne</th><th class="r hide-m">Notes</th><th></th></tr></thead><tbody>
+  ${list.map(ev => { const vals = Object.values(ev.notes||{}).filter(n => typeof n.note === 'number' && !n.absente).map(n => n.note/(ev.sur||20)*20); return `<tr class="click" data-act="edit-eval" data-id="${ev.id}"><td class="num">${fmtDate(ev.date)}</td><td><b>${esc(ev.titre)}</b></td><td class="hide-m">${esc(ev.formation)}</td><td>${esc(ev.matiere)}</td><td class="r">${moyBadge(avg(vals))}</td><td class="r num hide-m">${vals.length}</td><td class="r"><span class="btn sm ghost">Modifier</span></td></tr>`; }).join('')}
+  </tbody></table></div>` : `<div class="empty"><b>Aucune évaluation</b>${S.eleves.length ? 'Créez une évaluation pour saisir les notes de toute une formation en une fois.<br><button class="btn fill" data-act="new-eval">Nouvelle évaluation</button>' : 'Ajoutez d\'abord vos élèves dans « Élèves ».'}</div>`);
+}
+function evalModal(ev){
+  const isNew = !ev; ev = ev || {id: uid('v'), formation: UI.formation || FORMATIONS[0], matiere: S.reglages.matieres[0], titre:'', date: isoLocal(), sur:20, coef:1, notes:{}};
+  const draw = () => {
+    const f = $('#ev-form') ? $('#ev-f').value : ev.formation;
+    const students = sortedEleves(S.eleves.filter(e => e.formation === f && (e.statut !== 'archivee' || ev.notes[e.id])));
+    $('#ev-rows').innerHTML = students.length ? students.map(e => { const n = ev.notes[e.id] || {}; return `<div class="row" data-eid="${e.id}">${who(e)}<div class="row-ctrl"><input class="note num" type="number" step="0.25" min="0" inputmode="decimal" aria-label="Note de ${esc(fullName(e))}" value="${typeof n.note==='number'?n.note:''}" placeholder="—"><label class="chk"><input type="checkbox" class="abs" ${n.absente?'checked':''}> Absente</label><input class="com" aria-label="Appréciation pour ${esc(fullName(e))}" placeholder="Appréciation" value="${esc(n.appreciation||'')}"></div></div>`; }).join('') : `<div class="empty" style="padding:20px">Aucune élève active dans cette formation.</div>`;
+  };
+  openModal(`<div class="modal-h"><h2>${isNew?'Nouvelle évaluation':'Modifier l\'évaluation'}</h2><button class="x" data-close aria-label="Fermer">×</button></div>
+  <form id="ev-form" novalidate><div class="modal-b">
+    <div class="grid2"><label for="ev-t">Intitulé<input id="ev-t" required value="${esc(ev.titre)}" placeholder="Ex. : Contrôle sur les prépositions"></label><label for="ev-d">Date<input id="ev-d" type="date" required value="${ev.date}"></label></div>
+    <div class="grid2"><label for="ev-f">Formation${formationSelect('ev-f', ev.formation, false)}</label><label for="ev-m">Matière<select id="ev-m">${S.reglages.matieres.map(m=>`<option ${m===ev.matiere?'selected':''}>${esc(m)}</option>`).join('')}</select></label></div>
+    <div class="grid2"><label for="ev-s">Noté sur<input id="ev-s" type="number" min="1" step="1" value="${ev.sur||20}"></label><label for="ev-c">Coefficient<input id="ev-c" type="number" min="0.5" step="0.5" value="${ev.coef||1}"></label></div>
+    <div><b style="color:var(--wine);font-size:.85rem">Notes des élèves</b><p class="hint">Laissez vide pour une élève non notée.</p></div>
+    <div class="rows" id="ev-rows"></div>
+    <p class="err" id="ev-err" role="alert"></p>
+  </div><div class="modal-f">${isNew?'':`<button type="button" class="btn danger" data-act="del-eval" data-id="${ev.id}">Supprimer</button>`}<button type="button" class="btn" data-close>Annuler</button><button class="btn fill" type="submit">Enregistrer</button></div></form>`);
+  draw();
+  $('#ev-f').addEventListener('change', draw);
+  $('#ev-form').addEventListener('submit', async e2 => {
+    e2.preventDefault();
+    const sur = parseFloat($('#ev-s').value), titre = $('#ev-t').value.trim(), date = $('#ev-d').value;
+    if(!titre) return showErr('ev-err','Donnez un intitulé à l\'évaluation.', '#ev-t');
+    if(!date) return showErr('ev-err','Choisissez une date.', '#ev-d');
+    if(!(sur > 0)) return showErr('ev-err','Le barème doit être supérieur à 0.', '#ev-s');
+    const notes = {}; let bad = null;
+    $$('#ev-rows .row').forEach(r => { const raw = r.querySelector('.note').value.replace(',','.').trim(), abs = r.querySelector('.abs').checked, com = r.querySelector('.com').value.trim();
+      if(raw === '' && !abs && !com) return; const v = raw === '' ? null : parseFloat(raw);
+      if(v != null && (isNaN(v) || v < 0 || v > sur)) bad = bad || r.querySelector('.note');
+      notes[r.dataset.eid] = {note: abs ? null : v, absente: abs, appreciation: com}; });
+    if(bad) return showErr('ev-err', `Chaque note doit être comprise entre 0 et ${sur}.`, bad);
+    const ok = await put('evaluations', ev.id, {formation: $('#ev-f').value, matiere: $('#ev-m').value, titre, date, sur, coef: parseFloat($('#ev-c').value)||1, notes, updatedAt: Date.now(), createdAt: ev.createdAt || Date.now()});
+    if(ok){ closeModal(); toast(isNew ? 'Évaluation enregistrée.' : 'Évaluation mise à jour.'); }
+  });
+}
+
+/* ============================================================
+   Présences
+   ============================================================ */
+function pagePresences(){
+  const list = sortedEleves(inFormation(actives()));
+  const hist = [...S.seances].filter(s => !UI.formation || s.formation === UI.formation).sort((a,b)=> b.date.localeCompare(a.date));
+  const tools = `<div style="min-width:220px">${formationSelect('f-pres', UI.formation)}</div><button class="btn fill" data-act="new-appel">Faire l'appel</button>`;
+  return head('الحضور','Présences','Relevez les présences, absences et retards à chaque séance. Les absences répétées sont signalées automatiquement.', tools) + `
+  <div class="layout"><div class="card"><div class="cardhead"><div><h2>Assiduité par élève</h2><p class="sub">Absences répétées : ${S.reglages.seuilAbsences} absences non justifiées sur 30 jours, ou 2 absences de suite.</p></div></div>
+  ${list.length ? `<div class="tbl"><table><thead><tr><th>Élève</th><th class="r">Présence</th><th class="r">Abs.</th><th class="r hide-m">Ret.</th><th>Suivi</th></tr></thead><tbody>${list.map(e => { const p = presencesOf(e.id), p30 = presencesOf(e.id, daysAgo(30)); const rep = (p30.absent - p30.justif) >= S.reglages.seuilAbsences || p30.streak >= 2; return `<tr class="click" data-open="${e.id}" data-tab="presences"><td>${who(e)}</td><td class="r num">${pct(p.taux)}</td><td class="r num">${p.absent}</td><td class="r num hide-m">${p.retard}</td><td>${rep ? '<span class="badge bad"><span class="dot"></span>Absences répétées</span>' : p.total ? '<span class="badge ok">Régulière</span>' : '<span class="badge mute">Pas d\'appel</span>'}</td></tr>`; }).join('')}</tbody></table></div>` : `<div class="empty">Aucune élève active${UI.formation?' dans cette formation':''}.</div>`}</div>
+  <div class="card"><div class="cardhead"><h2>Historique des séances</h2></div>
+  ${hist.length ? `<div class="alerts">${hist.slice(0,30).map(s => { const v = Object.values(s.entries||{}); const ab = v.filter(x=>x.statut==='absent').length, re = v.filter(x=>x.statut==='retard').length; return `<button type="button" class="alert warn" data-act="edit-appel" data-id="${s.id}" style="background:var(--soft);text-align:left;cursor:pointer;font:inherit"><span class="ic">✓</span><span><b>${fmtDate(s.date)} · ${esc(s.formation)}</b><small>${v.length-ab-re} présente(s) · ${ab} absente(s) · ${re} retard(s)</small></span></button>`; }).join('')}</div>` : `<div class="empty" style="padding:24px"><b>Aucun appel</b>Cliquez sur « Faire l'appel » au début de chaque séance.</div>`}</div></div>`;
+}
+function appelModal(s){
+  const isNew = !s; s = s || {formation: UI.formation || FORMATIONS[0], date: isoLocal(), entries:{}};
+  openModal(`<div class="modal-h"><h2>${isNew?'Faire l\'appel':'Modifier l\'appel'}</h2><button class="x" data-close aria-label="Fermer">×</button></div>
+  <form id="ap-form" novalidate><div class="modal-b">
+    <div class="grid2"><label for="ap-f">Formation${formationSelect('ap-f', s.formation, false)}</label><label for="ap-d">Date de la séance<input id="ap-d" type="date" value="${s.date}"></label></div>
+    <div class="tools"><button type="button" class="btn sm" id="ap-all">Toutes présentes</button><span class="hint">Statut par défaut : présente.</span></div>
+    <div class="rows" id="ap-rows"></div><p class="err" id="ap-err" role="alert"></p>
+  </div><div class="modal-f">${isNew?'':`<button type="button" class="btn danger" data-act="del-appel" data-id="${s.id}">Supprimer</button>`}<button type="button" class="btn" data-close>Annuler</button><button class="btn fill" type="submit">Enregistrer l'appel</button></div></form>`);
+  const load = () => {
+    const f = $('#ap-f').value, d = $('#ap-d').value, existing = S.seances.find(x => x.id === `s-${slug(f)}-${d}`);
+    const entries = existing ? existing.entries : (isNew ? {} : s.entries);
+    const students = sortedEleves(S.eleves.filter(e => e.formation === f && (e.statut !== 'archivee' || entries[e.id])));
+    $('#ap-rows').innerHTML = students.length ? students.map(e => { const x = entries[e.id] || {statut:'present'}; return `<div class="row" data-eid="${e.id}">${who(e)}<div class="row-ctrl"><div class="seg" role="group" aria-label="Statut de ${esc(fullName(e))}">${[['present','Présente','p'],['absent','Absente','a'],['retard','Retard','r']].map(([v,l,c])=>`<button type="button" class="${c}" data-st="${v}" aria-pressed="${x.statut===v}">${l}</button>`).join('')}</div><label class="chk"><input type="checkbox" class="just" ${x.justifie?'checked':''}> Justifiée</label><input class="com" placeholder="Commentaire" value="${esc(x.commentaire||'')}" aria-label="Commentaire pour ${esc(fullName(e))}"></div></div>`; }).join('') : `<div class="empty" style="padding:20px">Aucune élève active dans cette formation.</div>`;
+    if(existing && isNew) $('#ap-err').textContent = 'Un appel existe déjà pour cette date : vous le modifiez.'; else $('#ap-err').textContent = '';
+  };
+  load();
+  $('#ap-f').addEventListener('change', load); $('#ap-d').addEventListener('change', load);
+  $('#ap-rows').addEventListener('click', ev => { const b = ev.target.closest('[data-st]'); if(!b) return; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $('#ap-all').addEventListener('click', () => $$('#ap-rows .seg').forEach(g => g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.st === 'present'))));
+  $('#ap-form').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const f = $('#ap-f').value, d = $('#ap-d').value; if(!d) return showErr('ap-err','Choisissez la date de la séance.', '#ap-d');
+    const entries = {}; $$('#ap-rows .row').forEach(r => { const st = r.querySelector('[aria-pressed="true"]')?.dataset.st || 'present'; entries[r.dataset.eid] = {statut: st, justifie: st === 'absent' && r.querySelector('.just').checked, commentaire: r.querySelector('.com').value.trim()}; });
+    if(!Object.keys(entries).length) return showErr('ap-err','Aucune élève à enregistrer pour cette formation.');
+    const id = `s-${slug(f)}-${d}`;
+    if(!isNew && s.id && s.id !== id) await del('seances', s.id);
+    if(await put('seances', id, {formation: f, date: d, entries, updatedAt: Date.now()})){ closeModal(); toast('Appel enregistré.'); }
+  });
+}
+
+/* ============================================================
+   Devoirs
+   ============================================================ */
+function pageDevoirs(){
+  const t = isoLocal(), list = [...S.devoirs].filter(d => !UI.formation || d.formation === UI.formation).sort((a,b)=> (b.echeance||'').localeCompare(a.echeance||''));
+  const tools = `<div style="min-width:220px">${formationSelect('f-dev', UI.formation)}</div><button class="btn fill" data-act="new-devoir">+ Nouveau devoir</button>`;
+  return head('الواجبات','Devoirs','Les devoirs donnés, leurs dates limites, et qui a rendu son travail.', tools) + (list.length ? `
+  <div class="tbl"><table><thead><tr><th>Devoir</th><th class="hide-m">Formation</th><th>Date limite</th><th class="r">Rendus</th><th>État</th></tr></thead><tbody>
+  ${list.map(d => { const c = (d.cible||[]), ok = c.filter(id => ['rendu','en_retard'].includes((d.rendus||{})[id]?.statut)).length, disp = c.filter(id => (d.rendus||{})[id]?.statut === 'dispense').length; const late = d.echeance < t; const days = Math.round((new Date(d.echeance+'T12:00') - new Date(t+'T12:00'))/864e5);
+    return `<tr class="click" data-act="open-devoir" data-id="${d.id}"><td><b>${esc(d.titre)}</b><br><small class="sub">${esc(d.matiere||'')} · donné le ${fmtShort(d.donneLe)}</small></td><td class="hide-m">${esc(d.formation)}</td><td class="num">${fmtDate(d.echeance)}</td><td class="r num">${ok}/${c.length - disp}</td><td>${late ? (ok >= c.length - disp ? '<span class="badge ok">Terminé</span>' : `<span class="badge bad">Échu · ${c.length - disp - ok} manquant(s)</span>`) : days <= 2 ? `<span class="badge warn">${days===0?'Aujourd\'hui':days===1?'Demain':'Dans 2 jours'}</span>` : `<span class="badge">Dans ${days} jours</span>`}</td></tr>`; }).join('')}
+  </tbody></table></div>` : `<div class="empty"><b>Aucun devoir</b>${S.eleves.length ? 'Créez un devoir pour une formation : chaque élève apparaîtra avec son statut.<br><button class="btn fill" data-act="new-devoir">Nouveau devoir</button>' : 'Ajoutez d\'abord vos élèves dans « Élèves ».'}</div>`);
+}
+function devoirModal(d){
+  const isNew = !d; d = d || {id: uid('d'), formation: UI.formation || FORMATIONS[0], titre:'', consigne:'', matiere: S.reglages.matieres[0], donneLe: isoLocal(), echeance: daysAgo(-7), cible:[], rendus:{}};
+  openModal(`<div class="modal-h"><h2>${isNew?'Nouveau devoir':esc(d.titre)}</h2><button class="x" data-close aria-label="Fermer">×</button></div>
+  <form id="dv-form" novalidate><div class="modal-b">
+    <div class="grid2"><label for="dv-t">Intitulé<input id="dv-t" value="${esc(d.titre)}" placeholder="Ex. : Exercices page 12"></label><label for="dv-m">Matière<select id="dv-m">${S.reglages.matieres.map(m=>`<option ${m===d.matiere?'selected':''}>${esc(m)}</option>`).join('')}</select></label></div>
+    <div class="grid3"><label for="dv-f">Formation${formationSelect('dv-f', d.formation, false)}</label><label for="dv-g">Donné le<input id="dv-g" type="date" value="${d.donneLe||isoLocal()}"></label><label for="dv-e">Date limite<input id="dv-e" type="date" value="${d.echeance||''}"></label></div>
+    <label for="dv-c">Consigne<textarea id="dv-c" placeholder="Ce qu'il faut faire">${esc(d.consigne||'')}</textarea></label>
+    <div><b style="color:var(--wine);font-size:.85rem">Suivi des rendus</b><p class="hint">« En retard » : rendu après la date limite.</p></div>
+    <div class="rows" id="dv-rows"></div><p class="err" id="dv-err" role="alert"></p>
+  </div><div class="modal-f">${isNew?'':`<button type="button" class="btn danger" data-act="del-devoir" data-id="${d.id}">Supprimer</button>`}<button type="button" class="btn" data-close>Annuler</button><button class="btn fill" type="submit">Enregistrer</button></div></form>`);
+  const draw = () => {
+    const f = $('#dv-f').value, ids = isNew || f !== d.formation ? S.eleves.filter(e => e.formation === f && e.statut !== 'archivee').map(e => e.id) : d.cible;
+    const students = sortedEleves(ids.map(eleve).filter(Boolean));
+    $('#dv-rows').innerHTML = students.length ? students.map(e => { const r = (d.rendus||{})[e.id] || {}; const st = r.statut || 'attendu'; return `<div class="row" data-eid="${e.id}">${who(e)}<div class="row-ctrl"><select class="st" aria-label="Statut de ${esc(fullName(e))}" style="width:auto;min-height:38px">${[['attendu','À rendre'],['rendu','Rendu'],['en_retard','Rendu en retard'],['non_rendu','Non rendu'],['dispense','Dispensée']].map(([v,l])=>`<option value="${v}" ${v===st?'selected':''}>${l}</option>`).join('')}</select><input class="com" placeholder="Commentaire" value="${esc(r.commentaire||'')}" aria-label="Commentaire pour ${esc(fullName(e))}"></div></div>`; }).join('') : `<div class="empty" style="padding:20px">Aucune élève active dans cette formation.</div>`;
+  };
+  draw(); $('#dv-f').addEventListener('change', draw);
+  $('#dv-form').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const titre = $('#dv-t').value.trim(), ech = $('#dv-e').value, don = $('#dv-g').value;
+    if(!titre) return showErr('dv-err', 'Donnez un intitulé au devoir.', '#dv-t');
+    if(!ech) return showErr('dv-err', 'Choisissez une date limite.', '#dv-e');
+    if(don && ech < don) return showErr('dv-err', 'La date limite doit être après la date où le devoir est donné.', '#dv-e');
+    const rendus = {}, cible = [];
+    $$('#dv-rows .row').forEach(r => { const id = r.dataset.eid, prev = (d.rendus||{})[id] || {}, st = r.querySelector('.st').value; cible.push(id); rendus[id] = {statut: st, commentaire: r.querySelector('.com').value.trim(), renduLe: ['rendu','en_retard'].includes(st) ? (prev.renduLe || isoLocal()) : null}; });
+    if(await put('devoirs', d.id, {formation: $('#dv-f').value, titre, matiere: $('#dv-m').value, consigne: $('#dv-c').value.trim(), donneLe: don, echeance: ech, cible, rendus, updatedAt: Date.now(), createdAt: d.createdAt || Date.now()})){ closeModal(); toast(isNew ? 'Devoir créé.' : 'Devoir mis à jour.'); }
+  });
+}
+
+/* ============================================================
+   Réglages
+   ============================================================ */
+function pageReglages(){
+  const R = S.reglages;
+  return head('الإعدادات','Réglages','Matières évaluées, seuils des alertes, signature des e-mails et compte.') + `
+  <form class="card" id="rg-form" novalidate style="max-width:820px"><div style="display:flex;flex-direction:column;gap:16px">
+    <label for="rg-m">Matières évaluées<input id="rg-m" value="${esc(R.matieres.join(', '))}"><span class="hint">Séparées par des virgules.</span></label>
+    <div class="grid3"><label for="rg-a">Alerte d'absences<input id="rg-a" type="number" min="1" value="${R.seuilAbsences}"><span class="hint">absences non justifiées sur 30 jours</span></label>
+    <label for="rg-n">Alerte de moyenne<input id="rg-n" type="number" min="0" max="20" step="0.5" value="${R.seuilMoyenne}"><span class="hint">moyenne générale sous ce seuil (/20)</span></label>
+    <label for="rg-d">Alerte de devoirs<input id="rg-d" type="number" min="1" value="${R.seuilDevoirs}"><span class="hint">devoirs non rendus</span></label></div>
+    <div class="grid2"><label for="rg-e">Nom de l'enseignante<input id="rg-e" value="${esc(R.enseignante)}" placeholder="Prénom et nom"><span class="hint">Affiché sur les bilans et dans la signature.</span></label>
+    <label for="rg-s">Signature des e-mails<input id="rg-s" value="${esc(R.signature)}"></label></div>
+    <label for="rg-r">Adresse de réponse (facultatif)<input id="rg-r" type="email" value="${esc(R.emailReponse||'')}" placeholder="Adresse où les élèves répondent"><span class="hint">Utilisée par l'envoi automatique si votre modèle EmailJS contient {{reply_to}}.</span></label>
+    <p class="err" id="rg-err" role="alert"></p>
+    <div class="tools"><button class="btn fill" type="submit">Enregistrer les réglages</button><button class="btn" type="button" data-act="export">Exporter une sauvegarde</button></div>
+  </div></form>
+  <div class="card" style="max-width:820px;margin-top:20px;display:flex;flex-direction:column;gap:12px"><h2>Compte et envoi des e-mails</h2>
+    <div class="status-line"><span class="badge ok">Connectée</span><span>${esc(currentUser && currentUser.email || '')}</span><button type="button" class="btn sm" data-act="logout" style="margin-left:auto">Se déconnecter</button></div>
+    <div class="status-line">${mailAuto() ? '<span class="badge ok">Envoi automatique activé</span><span>Les e-mails partent directement depuis votre boîte, avec le bilan en pièce jointe si vous le cochez.</span>' : '<span class="badge warn">Envoi automatique non configuré</span><span>Les messages sont préparés pour votre messagerie. Pour l\'envoi direct, renseignez EmailJS dans suivi.html (voir le guide).</span>'}</div></div>
+  <div class="card" style="max-width:820px;margin-top:20px"><h2>Espace élève</h2><p class="sub" style="margin-top:8px">Chaque élève qui a une adresse e-mail dans sa fiche a son espace personnel (page « espace-eleve.html »). Elle y crée son compte avec <b>la même adresse</b>, la confirme par e-mail, puis voit ses notes, ses présences et ses devoirs. Son bilan n'apparaît que si vous cochez « Rendre ce bilan visible » dans l'onglet Bilan. Les espaces se mettent à jour automatiquement à chaque modification.</p><p class="sub" style="margin-top:8px">${S.dossiers ? `${S.dossiers.length} espace(s) élève à jour.` : ''}</p></div>
+  <div class="card" style="max-width:820px;margin-top:20px"><h2>Confidentialité</h2><p class="sub" style="margin-top:8px">Les données du suivi sont enregistrées dans Firebase et ne sont lisibles qu'avec un compte autorisé par les règles de sécurité. L'export crée un fichier de sauvegarde à conserver en lieu sûr.</p></div>`;
+}
+
+/* ============================================================
+   Fenêtres
+   ============================================================ */
+let lastFocus = null;
+function openModal(html, cls=''){
+  lastFocus = document.activeElement;
+  $('#modal-root').innerHTML = `<div class="overlay" id="ov"><div class="modal ${cls}" role="dialog" aria-modal="true">${html}</div></div>`;
+  const first = $('#ov input, #ov select, #ov textarea, #ov button:not(.x)'); first && first.focus();
+  $('#ov').addEventListener('mousedown', e => { if(e.target.id === 'ov') closeModal(); });
+}
+function closeModal(){ $('#modal-root').innerHTML = ''; lastFocus && lastFocus.focus && lastFocus.focus({preventScroll:true}); }
+function showErr(id, msg, focus){ $('#'+id).textContent = msg; const f = typeof focus === 'string' ? $(focus) : focus; f && f.focus(); return false; }
+function confirmBox(title, text, okLabel, danger=true){
+  return new Promise(res => {
+    const prev = $('#modal-root').innerHTML; const host = document.createElement('div'); host.className = 'overlay'; host.style.zIndex = 80;
+    host.innerHTML = `<div class="modal sm" role="alertdialog" aria-modal="true"><div class="modal-h"><h2>${esc(title)}</h2></div><div class="modal-b"><p>${text}</p></div><div class="modal-f"><button class="btn" data-no>Annuler</button><button class="btn ${danger?'danger':'fill'}" data-yes>${esc(okLabel)}</button></div></div>`;
+    document.body.appendChild(host); host.querySelector('[data-yes]').focus();
+    host.addEventListener('click', e => { if(e.target.closest('[data-yes]')){ host.remove(); res(true); } else if(e.target.closest('[data-no]') || e.target === host){ host.remove(); res(false); } });
+  });
+}
+function eleveModal(e){
+  const isNew = !e; e = e || {id: uid('e'), prenom:'', nom:'', email:'', telephone:'', formation: UI.formation || FORMATIONS[0], niveau:'', dateInscription: isoLocal(), besoins:'', statut:'active'};
+  openModal(`<div class="modal-h"><h2>${isNew?'Ajouter une élève':'Modifier la fiche'}</h2><button class="x" data-close aria-label="Fermer">×</button></div>
+  <form id="el-form" novalidate><div class="modal-b">
+    <div class="grid2"><label for="el-p">Prénom<input id="el-p" autocomplete="off" value="${esc(e.prenom)}"></label><label for="el-n">Nom<input id="el-n" autocomplete="off" value="${esc(e.nom)}"></label></div>
+    <div class="grid2"><label for="el-m">E-mail<input id="el-m" type="email" autocomplete="off" value="${esc(e.email)}"></label><label for="el-t">Téléphone<input id="el-t" type="tel" autocomplete="off" value="${esc(e.telephone)}"></label></div>
+    <div class="grid3"><label for="el-f">Formation${formationSelect('el-f', e.formation, false)}</label><label for="el-v">Niveau<select id="el-v">${['','Débutante','Intermédiaire','Avancée'].map(v=>`<option value="${v}" ${v===e.niveau?'selected':''}>${v||'Non précisé'}</option>`).join('')}</select></label><label for="el-d">Inscrite le<input id="el-d" type="date" value="${e.dateInscription||''}"></label></div>
+    <label for="el-b">Besoins particuliers (facultatif)<textarea id="el-b" placeholder="Adaptations utiles : rythme, supports, troubles de l'apprentissage…">${esc(e.besoins||'')}</textarea><span class="hint">Information confidentielle, visible uniquement dans cet espace.</span></label>
+    ${isNew?'':`<label class="chk" for="el-a"><input type="checkbox" id="el-a" ${e.statut==='archivee'?'checked':''}> Archiver cette élève (formation terminée ou arrêtée)</label>`}
+    <p class="err" id="el-err" role="alert"></p>
+  </div><div class="modal-f">${isNew?'':`<button type="button" class="btn danger" data-act="del-eleve" data-id="${e.id}">Supprimer</button>`}<button type="button" class="btn" data-close>Annuler</button><button class="btn fill" type="submit">${isNew?'Ajouter l\'élève':'Enregistrer'}</button></div></form>`);
+  $('#el-form').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const prenom = $('#el-p').value.trim(), nom = $('#el-n').value.trim(), email = $('#el-m').value.trim();
+    if(!prenom) return showErr('el-err', 'Indiquez le prénom de l\'élève.', '#el-p');
+    if(!nom) return showErr('el-err', 'Indiquez le nom de l\'élève.', '#el-n');
+    if(email && !$('#el-m').checkValidity()) return showErr('el-err', "L'adresse e-mail n'est pas valide (exemple : prenom@gmail.com).", '#el-m');
+    const data = {prenom, nom, email, telephone: $('#el-t').value.trim(), formation: $('#el-f').value, niveau: $('#el-v').value, dateInscription: $('#el-d').value, besoins: $('#el-b').value.trim(), statut: !isNew && $('#el-a').checked ? 'archivee' : 'active', updatedAt: Date.now(), createdAt: e.createdAt || Date.now()};
+    if(await put('eleves', e.id, data)){ closeModal(); toast(isNew ? `${prenom} a été ajoutée.` : 'Fiche mise à jour.'); if(isNew){ UI.fiche = 'apercu'; location.hash = 'eleve-' + e.id; } }
+  });
+}
+
+/* ============================================================
+   Bilan PDF (générateur intégré, polices standard)
+   ============================================================ */
+const mctx = document.createElement('canvas').getContext('2d');
+const FONTCSS = {F1: s => `${s}px Helvetica, Arial, "Liberation Sans", sans-serif`, F2: s => `bold ${s}px Helvetica, Arial, "Liberation Sans", sans-serif`, F3: s => `italic ${s}px Times, "Times New Roman", "Liberation Serif", serif`};
+const measure = (t, f, s) => { mctx.font = FONTCSS[f](s); return mctx.measureText(t).width; };
+const W1252 = {'€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'˜':152,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159};
+function to1252(str){ let o=''; for(const ch of String(str).normalize('NFC')){ const c = ch.charCodeAt(0); if(W1252[ch]) o += String.fromCharCode(W1252[ch]); else if(ch === ' ' || ch === ' ') o += ' '; else if(c < 256 && !(c >= 127 && c < 160) && (c >= 32 || c === 10)) o += ch; else if(c >= 0x600 && c <= 0x6FF) o += ''; else o += '?'; } return o; }
+const pstr = s => '(' + to1252(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/\n/g,' ') + ')';
+class MiniPDF{
+  constructor(title){ this.W = 595.28; this.H = 841.89; this.pages = []; this.title = title; this.add(); }
+  add(){ this.ops = []; this.pages.push(this.ops); }
+  c(rgb){ return rgb.map(v => (v/255).toFixed(3)).join(' '); }
+  text(x, y, s, o={}){ const f = o.font || 'F1', z = o.size || 10; let xx = x; const w = measure(s, f, z); if(o.align === 'right') xx = x - w; if(o.align === 'center') xx = x - w/2;
+    this.ops.push(`BT /${f} ${z} Tf ${this.c(o.color || [74,30,33])} rg ${xx.toFixed(2)} ${(this.H - y).toFixed(2)} Td ${pstr(s)} Tj ET`); }
+  rect(x, y, w, h, rgb, r=0){ if(!r){ this.ops.push(`${this.c(rgb)} rg ${x.toFixed(2)} ${(this.H-y-h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`); return; }
+    const k = .5523*r, X = x, Y = this.H - y - h; this.ops.push(`${this.c(rgb)} rg ${X+r} ${Y} m ${X+w-r} ${Y} l ${X+w-r+k} ${Y} ${X+w} ${Y+r-k} ${X+w} ${Y+r} c ${X+w} ${Y+h-r} l ${X+w} ${Y+h-r+k} ${X+w-r+k} ${Y+h} ${X+w-r} ${Y+h} c ${X+r} ${Y+h} l ${X+r-k} ${Y+h} ${X} ${Y+h-r+k} ${X} ${Y+h-r} c ${X} ${Y+r} l ${X} ${Y+r-k} ${X+r-k} ${Y} ${X+r} ${Y} c f`); }
+  line(x1, y1, x2, y2, rgb, w=.6){ this.ops.push(`${this.c(rgb)} RG ${w} w ${x1.toFixed(2)} ${(this.H-y1).toFixed(2)} m ${x2.toFixed(2)} ${(this.H-y2).toFixed(2)} l S`); }
+  bytes(){
+    const objs = []; objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+    ['Helvetica','Helvetica-Bold','Times-Italic'].forEach((n,i) => objs[3+i] = `<< /Type /Font /Subtype /Type1 /BaseFont /${n} /Encoding /WinAnsiEncoding >>`);
+    objs[6] = `<< /Title ${pstr(this.title)} /Producer (Mouallimatii) /Creator (Mouallimatii - Suivi des eleves) >>`;
+    let id = 7; const kids = [];
+    this.pages.forEach(ops => { const content = ops.join('\n'), pid = id++, cid = id++; kids.push(`${pid} 0 R`);
+      objs[pid] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${this.W} ${this.H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents ${cid} 0 R >>`;
+      objs[cid] = `<< /Length ${content.length} >>\nstream\n${content}\nendstream`; });
+    objs[2] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+    let out = '%PDF-1.4\n%âãÏÓ\n'; const offs = [];
+    for(let i = 1; i < id; i++){ offs[i] = out.length; out += `${i} 0 obj\n${objs[i]}\nendobj\n`; }
+    const xref = out.length;
+    out += `xref\n0 ${id}\n0000000000 65535 f \n` + offs.slice(1).map(o => String(o).padStart(10,'0') + ' 00000 n \n').join('') + `trailer\n<< /Size ${id} /Root 1 0 R /Info 6 0 R >>\nstartxref\n${xref}\n%%EOF`;
+    return Uint8Array.from(out, ch => ch.charCodeAt(0) & 255);
+  }
+}
+function wrapText(t, f, z, maxW){
+  const lines = []; String(t||'').split('\n').forEach(par => { const words = par.split(/\s+/).filter(Boolean); let cur = '';
+    if(!words.length){ lines.push(''); return; }
+    words.forEach(w => { const test = cur ? cur + ' ' + w : w; if(measure(test, f, z) <= maxW*.97) cur = test; else { if(cur) lines.push(cur); cur = w; } }); lines.push(cur); });
+  return lines;
+}
+const pdfName = e => `Bilan ${fullName(e)}.pdf`.replace(/[\\/:*?"<>|]/g,'');
+function buildBilanPDF(e){
+  const b = bilanData(e), m = moyennes(e.id), p = presencesOf(e.id), d = devoirStats(e.id), R = S.reglages;
+  const doc = new MiniPDF(`Bilan - ${fullName(e)}`), M = 48, CW = doc.W - 2*M, WINE = [122,42,47], RED = [164,6,6], INK = [74,30,33], MUT = [134,89,92], SOFT = [251,240,239];
+  let y = 0;
+  const header = first => { doc.rect(0, 0, doc.W, first ? 118 : 54, WINE); doc.text(M, first ? 46 : 33, 'Mouallimatii', {font:'F2', size: first ? 24 : 14, color:[255,255,255]}); doc.text(doc.W - M, first ? 46 : 33, first ? 'Bilan individuel' : fullName(e), {font:'F3', size: first ? 16 : 11, color:[241,185,180], align:'right'});
+    if(first){ doc.text(M, 70, 'Apprendre, comprendre et progresser en langue arabe', {size:9.5, color:[241,185,180]}); doc.text(M, 98, fullName(e), {font:'F2', size:18, color:[255,255,255]}); doc.text(doc.W - M, 98, `Édité le ${new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}`, {size:9.5, color:[255,255,255], align:'right'}); }
+    y = first ? 146 : 84; };
+  const ensure = h => { if(y + h > doc.H - 60){ doc.add(); header(false); } };
+  const title = t => { ensure(40); doc.text(M, y, t, {font:'F2', size:12.5, color:WINE}); doc.line(M, y + 7, M + CW, y + 7, [230,200,198], .8); y += 24; };
+  const para = (t, empty='Non renseigné.') => { const lines = wrapText(t && t.trim() ? t : empty, t && t.trim() ? 'F1' : 'F3', 10.5, CW); lines.forEach(l => { ensure(16); doc.text(M, y, l, {size:10.5, font: t && t.trim() ? 'F1' : 'F3', color: t && t.trim() ? INK : MUT}); y += 15; }); y += 10; };
+  header(true);
+  doc.text(M, y, [e.formation, e.niveau, b.periode].filter(Boolean).join('  ·  '), {size:10.5, color:MUT}); y += 16;
+  if(R.enseignante){ doc.text(M, y, `Enseignante : ${R.enseignante}`, {size:10.5, color:MUT}); y += 16; }
+  y += 10;
+  // Synthèse chiffrée
+  const boxes = [[n1(m.generale) + (m.generale==null?'':' /20'), 'Moyenne générale'], [pct(p.taux), 'Taux de présence'], [d.dus ? `${d.rendu + d.en_retard}/${d.dus}` : '—', 'Devoirs rendus']];
+  const bw = (CW - 24)/3; boxes.forEach((bx,i) => { const x = M + i*(bw + 12); doc.rect(x, y, bw, 62, SOFT, 10); doc.text(x + bw/2, y + 30, bx[0], {font:'F2', size:18, color:WINE, align:'center'}); doc.text(x + bw/2, y + 48, bx[1], {size:9, color:MUT, align:'center'}); });
+  y += 86;
+  title('Notes et moyennes');
+  const mats = Object.entries(m.parMatiere);
+  if(mats.length){ doc.text(M, y, 'Matière', {font:'F2', size:9, color:MUT}); doc.text(M + 170, y, 'Évaluations', {font:'F2', size:9, color:MUT}); doc.text(M + CW, y, 'Moyenne /20', {font:'F2', size:9, color:MUT, align:'right'}); y += 14;
+    mats.forEach(([k,x]) => { ensure(22); doc.text(M, y + 4, k, {size:10.5}); doc.text(M + 170, y + 4, String(x.n), {size:10.5, color:MUT}); const bx = M + 250, bwid = CW - 250 - 60; doc.rect(bx, y - 4, bwid, 8, [246,228,226], 4); doc.rect(bx, y - 4, Math.max(8, bwid * x.moy/20), 8, x.moy < R.seuilMoyenne ? RED : WINE, 4); doc.text(M + CW, y + 4, n1(x.moy), {font:'F2', size:10.5, color: x.moy < R.seuilMoyenne ? RED : WINE, align:'right'}); y += 22; });
+    y += 6;
+  } else para('', 'Aucune note pour le moment.');
+  title('Assiduité');
+  para(`${p.total} séance(s) relevée(s) : ${p.present} présence(s), ${p.absent} absence(s) dont ${p.justif} justifiée(s), ${p.retard} retard(s).`);
+  title('Devoirs');
+  para(d.total ? `${d.rendu} rendu(s) à temps, ${d.en_retard} rendu(s) en retard, ${d.non_rendu} non rendu(s), ${d.attendu} à venir.` : '', 'Aucun devoir donné pour le moment.');
+  title('Points forts'); para(b.pointsForts);
+  title('Difficultés'); para(b.difficultes);
+  title("Appréciation de l'enseignante"); para(b.appreciation);
+  title('Objectifs de progression'); para(b.objectifs);
+  doc.pages.forEach((ops, i) => { doc.ops = ops; doc.line(M, doc.H - 40, doc.W - M, doc.H - 40, [230,200,198], .6); doc.text(M, doc.H - 24, 'Mouallimatii · Document confidentiel', {size:8.5, color:MUT}); doc.text(doc.W - M, doc.H - 24, `Page ${i+1} / ${doc.pages.length}`, {size:8.5, color:MUT, align:'right'}); });
+  return doc.bytes();
+}
+async function savePDF(e){
+  if(!dl){ toast("Le téléchargement n'est pas disponible.", true); return false; }
+  try{ await dl.save({filename: pdfName(e), data: new Blob([buildBilanPDF(e)], {type:'application/pdf'})}); return true; }
+  catch(err){ if(err && err.code === 'declined') return false; toast(err && err.code === 'rate_limited' ? 'Une fenêtre de téléchargement est déjà ouverte.' : "Le PDF n'a pas pu être enregistré.", true); return false; }
+}
+
+/* ============================================================
+   Envoi d'e-mail : aperçu, confirmation, envoi
+   ============================================================ */
+const mailAuto = () => !!(EMAILJS.publicKey && EMAILJS.serviceId && EMAILJS.templateId);
+let emailjsP = null;
+function loadEmailJS(){
+  return emailjsP ||= new Promise((res, rej) => {
+    if(window.emailjs) return res(window.emailjs);
+    const sc = document.createElement('script'); sc.src = EMAILJS_SDK;
+    sc.onload = () => window.emailjs ? res(window.emailjs) : rej(new Error('EmailJS indisponible'));
+    sc.onerror = () => { emailjsP = null; rej(new Error('EmailJS indisponible')); };
+    document.head.appendChild(sc);
+  });
+}
+const toB64 = bytes => { let s = ''; for(let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
+async function sendMail(e){
+  const ms = mailState(e), v = varsFor(e), sujet = fill(ms.sujet, v), corps = fill(ms.corps, v), auto = mailAuto();
+  const ok = await confirmBox('Confirmer l\'envoi', `Envoyer « <b>${esc(sujet)}</b> » à <b>${esc(fullName(e))}</b> (${esc(e.email)})${ms.joindre ? ', avec son bilan en PDF' : ''} ?${auto ? '<br><br>L\'e-mail part immédiatement.' : ''}`, auto ? 'Envoyer' : 'Préparer le message', false);
+  if(!ok) return;
+  if(!auto) return prepareMail(e, sujet, corps, ms.joindre);
+  openModal(`<div class="modal-b" style="align-items:center;text-align:center;padding:40px 24px"><span class="spin"></span><p>Envoi en cours à ${esc(e.email)}…</p></div>`, 'sm');
+  try{
+    const ej = await loadEmailJS();
+    const params = {to_email: e.email, to_name: fullName(e), subject: sujet, message: corps, message_html: esc(corps).replace(/\n/g, '<br>'), from_name: S.reglages.enseignante || 'Mouallimatii', reply_to: S.reglages.emailReponse || ''};
+    let tpl = EMAILJS.templateId;
+    if(ms.joindre){ params.bilan_pdf = 'data:application/pdf;base64,' + toB64(buildBilanPDF(e)); params.bilan_nom = pdfName(e); tpl = EMAILJS.templateIdAvecPdf || EMAILJS.templateId; }
+    await ej.send(EMAILJS.serviceId, tpl, params, {publicKey: EMAILJS.publicKey});
+    await put('envois', uid('x'), {eleveId: e.id, sujet, date: new Date().toISOString(), mode: 'envoye', pdf: !!ms.joindre});
+    openModal(`<div class="modal-h"><h2>E-mail envoyé ✓</h2><button class="x" data-close aria-label="Fermer">×</button></div><div class="modal-b">
+      <p>« <b>${esc(sujet)}</b> » a bien été envoyé à <b>${esc(fullName(e))}</b> (${esc(e.email)})${ms.joindre ? ', avec son bilan en pièce jointe' : ''}.</p>
+      <p class="sub">Il apparaît dans l'historique de sa fiche et dans les messages envoyés de votre boîte e-mail.</p></div>
+      <div class="modal-f"><button class="btn fill" data-close>Terminé</button></div>`, 'sm');
+  }catch(err){
+    const detail = err && (err.text || err.message) ? String(err.text || err.message) : '';
+    openModal(`<div class="modal-h"><h2>L'e-mail n'est pas parti</h2><button class="x" data-close aria-label="Fermer">×</button></div><div class="modal-b">
+      <p>L'envoi automatique a échoué${err && err.status === 0 ? ' : vérifiez votre connexion internet' : ''}. Rien n'a été envoyé à ${esc(fullName(e))}.</p>
+      ${detail ? `<p class="sub">Détail : ${esc(detail)}</p>` : ''}
+      <p>Vous pouvez réessayer, ou préparer le message pour l'envoyer vous-même depuis votre messagerie.</p></div>
+      <div class="modal-f"><button class="btn" data-close>Fermer</button><button class="btn fill" data-act="mail-prepare" data-id="${e.id}">Préparer pour ma messagerie</button></div>`, 'sm');
+  }
+}
+async function prepareMail(e, sujet, corps, joindre){
+  let pdf = false; if(joindre) pdf = await savePDF(e);
+  const txt = `${sujet}\n\n${corps}`; let copied = false;
+  try{ await navigator.clipboard.writeText(txt); copied = true; }catch(err){}
+  await put('envois', uid('x'), {eleveId: e.id, sujet, date: new Date().toISOString(), mode: 'prepare', pdf});
+  openModal(`<div class="modal-h"><h2>Message prêt à envoyer</h2><button class="x" data-close aria-label="Fermer">×</button></div><div class="modal-b">
+    <p>${copied ? 'Le message (objet et texte) est copié.' : 'Copiez le message ci-dessous.'} ${pdf ? 'Le bilan PDF a été téléchargé.' : joindre ? 'Le PDF n\'a pas été téléchargé : vous pouvez le refaire depuis l\'onglet Bilan.' : ''}</p>
+    <div class="mail"><div class="mail-h"><span>À : <b>${esc(e.email)}</b></span><span>Objet : <b>${esc(sujet)}</b></span></div><div class="mail-b" style="max-height:220px;overflow:auto">${esc(corps)}</div></div>
+    <p class="sub">Ouvrez votre messagerie, collez le message, ${pdf ? 'joignez le fichier « ' + esc(pdfName(e)) + ' », ' : ''}puis envoyez-le à cette adresse.</p>
+  </div><div class="modal-f"><button class="btn" data-act="copy" data-text="${esc(e.email)}">Copier l'adresse</button><button class="btn" data-act="copy" data-text="${esc(txt)}">Copier le message</button><button class="btn fill" data-close>Terminé</button></div>`);
+}
+
+/* ============================================================
+   Événements
+   ============================================================ */
+document.addEventListener('click', async ev => {
+  const t = ev.target;
+  if(t.closest('[data-close]')){ closeModal(); return; }
+  const open = t.closest('[data-open]');
+  if(open && !t.closest('button')){ UI.fiche = open.dataset.tab || 'apercu'; location.hash = 'eleve-' + open.dataset.open; return; }
+  const link = t.closest('a.alert[data-tab]'); if(link){ UI.fiche = link.dataset.tab; }
+  const dv = t.closest('a[data-devoir]'); if(dv){ ev.preventDefault(); const d = S.devoirs.find(x => x.id === dv.dataset.devoir); location.hash = 'devoirs'; d && setTimeout(()=>devoirModal(d), 60); return; }
+  const st = t.closest('[data-statut]'); if(st){ UI.statut = st.dataset.statut; render(); return; }
+  const b = t.closest('[data-act]'); if(!b) return;
+  if(b.dataset.act === 'logout'){ ev.preventDefault(); closeMenu(); if(auth) await fb.signOut(auth); return; }
+  if(b.dataset.act === 'mail-prepare'){ const e = eleve(b.dataset.id), ms = mailState(e), v = varsFor(e); closeModal(); return prepareMail(e, fill(ms.sujet, v), fill(ms.corps, v), ms.joindre); }
+  const a = b.dataset.act, id = b.dataset.id, cur = route().startsWith('eleve-') ? eleve(route().slice(6)) : null;
+  if(a === 'new-eleve') eleveModal();
+  else if(a === 'edit-eleve') eleveModal(eleve(id));
+  else if(a === 'del-eleve'){ const e = eleve(id); if(await confirmBox('Supprimer cette élève ?', `La fiche de <b>${esc(fullName(e))}</b> sera supprimée définitivement, avec son bilan. Ses notes et présences restent dans les évaluations et les appels. Pour garder l'historique, préférez « Archiver ».`, 'Supprimer définitivement')){ await del('eleves', id); await del('bilans', id); closeModal(); location.hash = 'eleves'; toast('Élève supprimée.'); } }
+  else if(a === 'fiche-tab'){ UI.fiche = b.dataset.tab; render(); }
+  else if(a === 'new-eval') evalModal();
+  else if(a === 'edit-eval') evalModal(S.evaluations.find(x => x.id === id));
+  else if(a === 'del-eval'){ if(await confirmBox('Supprimer cette évaluation ?', 'Toutes les notes de cette évaluation seront supprimées définitivement.', 'Supprimer')){ await del('evaluations', id); closeModal(); toast('Évaluation supprimée.'); } }
+  else if(a === 'new-appel') appelModal();
+  else if(a === 'edit-appel') appelModal(S.seances.find(x => x.id === id));
+  else if(a === 'del-appel'){ if(await confirmBox('Supprimer cet appel ?', 'Les présences de cette séance seront supprimées définitivement.', 'Supprimer')){ await del('seances', id); closeModal(); toast('Appel supprimé.'); } }
+  else if(a === 'new-devoir') devoirModal();
+  else if(a === 'open-devoir') devoirModal(S.devoirs.find(x => x.id === id));
+  else if(a === 'del-devoir'){ if(await confirmBox('Supprimer ce devoir ?', 'Le devoir et le suivi des rendus seront supprimés définitivement.', 'Supprimer')){ await del('devoirs', id); closeModal(); toast('Devoir supprimé.'); } }
+  else if(a === 'bilan-save'){ const e = eleve(id), bd = bilanData(e); b.disabled = true; if(await put('bilans', id, {periode: bd.periode, pointsForts: bd.pointsForts, difficultes: bd.difficultes, appreciation: bd.appreciation, objectifs: bd.objectifs, partage: !!bd.saved.partage, updatedAt: Date.now()})){ delete UI.drafts[id]; toast('Bilan enregistré.'); render(); } else b.disabled = false; }
+  else if(a === 'bilan-reset'){ const auto = bilanAuto(eleve(id)); UI.drafts[id] = {...(UI.drafts[id]||{}), ...auto}; render(); toast('Propositions recalculées à partir des derniers résultats.'); }
+  else if(a === 'bilan-pdf'){ if(await savePDF(eleve(id))) toast('Bilan PDF enregistré.'); }
+  else if(a === 'mail-send') sendMail(eleve(id));
+  else if(a === 'mail-save-model'){ const ms = mailState(eleve(id)); const nom = (ms.sujet || 'Modèle personnel').slice(0,60); const mid = uid('t'); if(await put('modeles', mid, {nom, sujet: ms.sujet, corps: ms.corps, joindre: ms.joindre, updatedAt: Date.now()})){ ms.modele = mid; toast('Modèle enregistré.'); } }
+  else if(a === 'mail-del-model'){ if(await confirmBox('Supprimer ce modèle ?', 'Ce modèle personnel sera supprimé définitivement.', 'Supprimer')){ await del('modeles', id); Object.values(UI.mails).forEach(m => { if(m.modele === id) m.modele = 'm-libre'; }); toast('Modèle supprimé.'); } }
+  else if(a === 'copy'){ const txt = b.dataset.text; try{ await navigator.clipboard.writeText(txt); b.textContent = 'Copié ✓'; }catch(err){ b.textContent = 'Sélectionnez le texte'; } }
+  else if(a === 'export'){ if(!dl) return toast("Le téléchargement n'est pas disponible dans cette vue.", true); const data = {exporteLe: new Date().toISOString(), reglages: S.reglages, ...Object.fromEntries(COLS.map(c => [c, S[c]]))}; try{ await dl.save({filename:`Sauvegarde suivi Mouallimatii ${isoLocal()}.json`, data: JSON.stringify(data, null, 2)}); toast('Sauvegarde exportée.'); }catch(err){ if(!err || err.code !== 'declined') toast("La sauvegarde n'a pas pu être exportée.", true); } }
+});
+document.addEventListener('keydown', ev => {
+  if(ev.key === 'Escape'){ if(document.querySelector('.overlay [data-yes]')) return; if($('#ov')) closeModal(); closeMenu(); }
+  if(ev.key === 'Enter' && ev.target.matches('tr[data-open]')) ev.target.click();
+});
+document.addEventListener('input', ev => {
+  const t = ev.target;
+  if(t.id === 'q-eleves'){ UI.q = t.value; render(); }
+  else if(t.dataset.bilan){ (UI.drafts[t.dataset.bilan] ||= {})[t.dataset.k] = t.value; const sv = $('[data-act="bilan-save"]'); if(sv) sv.disabled = false; }
+  else if(t.dataset.mail && t.dataset.k && t.type !== 'checkbox'){ mailState(eleve(t.dataset.mail))[t.dataset.k] = t.value; clearTimeout(t._tm); t._tm = setTimeout(render, 250); }
+});
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if(['f-dash','f-eleves','f-notes','f-pres','f-dev'].includes(t.id)){ UI.formation = t.value; render(); }
+  else if(t.id === 'm-modele'){ const e = eleve(t.dataset.mail), ms = mailState(e), m = allModeles().find(x => x.id === t.value); if(m){ Object.assign(ms, {modele: m.id, sujet: m.sujet, corps: m.corps, joindre: !!m.joindre}); render(); } }
+  else if(t.id === 'm-joindre'){ mailState(eleve(t.dataset.mail)).joindre = t.checked; render(); }
+  else if(t.dataset.bilanShare){ const id = t.dataset.bilanShare, bd = bilanData(eleve(id)), on = t.checked;
+    put('bilans', id, {periode: bd.periode, pointsForts: bd.pointsForts, difficultes: bd.difficultes, appreciation: bd.appreciation, objectifs: bd.objectifs, partage: on, updatedAt: Date.now()})
+      .then(ok => { if(ok){ delete UI.drafts[id]; toast(on ? 'Le bilan est visible dans son espace élève.' : 'Le bilan est masqué de son espace élève.'); } else t.checked = !on; }); }
+});
+document.addEventListener('submit', async ev => {
+  if(ev.target.id === 'login-form') return login(ev);
+  if(ev.target.id !== 'rg-form') return; ev.preventDefault();
+  const mats = $('#rg-m').value.split(',').map(s => s.trim()).filter(Boolean);
+  if(!mats.length) return showErr('rg-err', 'Indiquez au moins une matière.', '#rg-m');
+  const sa = parseInt($('#rg-a').value,10), sn = parseFloat($('#rg-n').value), sd = parseInt($('#rg-d').value,10);
+  if(!(sa >= 1) || !(sn >= 0 && sn <= 20) || !(sd >= 1)) return showErr('rg-err', 'Vérifiez les seuils : absences et devoirs au moins 1, moyenne entre 0 et 20.');
+  try{ await db.doc('reglages/classe').set({matieres: mats, seuilAbsences: sa, seuilMoyenne: sn, seuilDevoirs: sd, enseignante: $('#rg-e').value.trim(), signature: $('#rg-s').value.trim(), emailReponse: $('#rg-r').value.trim()}); toast('Réglages enregistrés.'); }
+  catch(e){ toast("Les réglages n'ont pas pu être enregistrés.", true); }
+});
+
+/* Connexion */
+const AUTH_ERR = c => ({'auth/invalid-credential':"E-mail ou mot de passe incorrect.", 'auth/wrong-password':"E-mail ou mot de passe incorrect.", 'auth/user-not-found':"E-mail ou mot de passe incorrect.", 'auth/invalid-email':"L'adresse e-mail n'est pas valide (exemple : prenom@gmail.com).", 'auth/too-many-requests':"Trop de tentatives. Patientez quelques minutes ou réinitialisez le mot de passe.", 'auth/network-request-failed':"Pas de connexion internet. Vérifiez votre réseau.", 'auth/user-disabled':"Ce compte a été désactivé."}[c] || "La connexion n'a pas abouti. Réessayez.");
+async function login(ev){
+  ev.preventDefault();
+  const mail = $('#lg-mail').value.trim(), pw = $('#lg-pw').value, btn = $('#lg-btn');
+  $('#lg-ok').textContent = '';
+  if(!mail || !$('#lg-mail').checkValidity()) return showErr('lg-err', "Entrez votre adresse e-mail (exemple : prenom@gmail.com).", '#lg-mail');
+  if(!pw) return showErr('lg-err', 'Entrez votre mot de passe.', '#lg-pw');
+  $('#lg-err').textContent = ''; btn.disabled = true; btn.textContent = 'Connexion…';
+  try{ await fb.signInWithEmailAndPassword(auth, mail, pw); }
+  catch(e){ btn.disabled = false; btn.textContent = 'Se connecter'; showErr('lg-err', AUTH_ERR(e && e.code), '#lg-pw'); }
+}
+document.addEventListener('click', async ev => {
+  if(ev.target.id === 'lg-show'){ const i = $('#lg-pw'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; ev.target.textContent = on ? 'Masquer' : 'Afficher'; ev.target.setAttribute('aria-pressed', on); }
+  if(ev.target.id === 'lg-forgot'){
+    const mail = $('#lg-mail').value.trim(); $('#lg-ok').textContent = '';
+    if(!mail || !$('#lg-mail').checkValidity()) return showErr('lg-err', "Entrez d'abord votre adresse e-mail, puis cliquez sur « Mot de passe oublié ? ».", '#lg-mail');
+    try{ await fb.sendPasswordResetEmail(auth, mail); $('#lg-err').textContent = ''; $('#lg-ok').textContent = "Si un compte existe pour cette adresse, un e-mail pour choisir un nouveau mot de passe vient d'être envoyé."; }
+    catch(e){ showErr('lg-err', e && e.code === 'auth/invalid-email' ? AUTH_ERR(e.code) : e && e.code === 'auth/network-request-failed' ? AUTH_ERR(e.code) : "L'e-mail de réinitialisation n'a pas pu être envoyé. Réessayez.", '#lg-mail'); }
+  }
+});
+
+/* Menu mobile */
+const burger = $('#burger'), mnav = $('#mnav');
+function closeMenu(){ burger.setAttribute('aria-expanded','false'); mnav.classList.remove('open'); }
+burger.addEventListener('click', () => { const o = burger.getAttribute('aria-expanded') !== 'true'; burger.setAttribute('aria-expanded', o); mnav.classList.toggle('open', o); });
+
+boot();
+</script>
+</body>
+</html>

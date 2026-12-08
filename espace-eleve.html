@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace élève · Mouallimatii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bree+Serif&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Mouallimatii · Suivi des élèves — même identité que le site : papier damassé, onglet bordeaux, Bree Serif, pinceau rouge.
+   Outil de gestion : synthèse d'abord, détail ensuite. Thème clair unique, comme le site. */
+:root{
+  color-scheme:light;
+  --wine:#7A2A2F; --wine-d:#5E1A1C; --wine-x:#3E0C0D; --red:#A40606; --red-l:#DB3F3F;
+  --paper:#F8F8F8; --card:#FFFFFF; --soft:#FBF0EF; --soft2:#F6E4E2;
+  --ink:#4A1E21; --muted:#86595C; --line:rgba(122,42,47,.16); --line2:rgba(122,42,47,.32);
+  --ok:#2F6B43; --ok-bg:#E5F2E8; --warn:#9A5B00; --warn-bg:#FCEFD9; --bad:#B42318; --bad-bg:#FBE4E1;
+  --f-title:"Bree Serif",Georgia,"Times New Roman",serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-ar:"Amiri","Traditional Arabic","Arabic Typesetting",serif;
+  --ease:cubic-bezier(.16,1,.3,1); --r:22px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 .95rem/1.55 var(--f-body);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 12% 8%,rgba(122,42,47,.05),transparent 40%),radial-gradient(circle at 90% 30%,rgba(122,42,47,.04),transparent 35%)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+h1,h2,h3,h4,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+[lang="ar"]{font-family:var(--f-ar);font-weight:700}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+
+/* En-tête */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:76px}
+.tab{justify-self:center;align-self:start;display:grid;place-items:center;width:200px;height:84px;border-radius:0 0 100px 100px / 0 0 60px 60px;background:linear-gradient(180deg,#8A3338,#6E2929 55%,#5F2023);color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(94,26,28,.18)}
+.tab span{font-size:2rem;line-height:1.3}
+.pill{display:flex;align-items:center;gap:2px;padding:4px;border:1.5px solid var(--wine);border-radius:999px;background:#fff;width:max-content}
+.pill.right{justify-self:end}
+.pill a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--wine);font-weight:500;font-size:.9rem;transition:background-color .2s,color .2s;white-space:nowrap}
+.pill a:hover{background:var(--soft)}
+.pill a[aria-current="page"]{background:var(--wine);color:#fff}
+.burger{display:none}
+.mnav{display:none}
+
+/* Barre de titre de page */
+.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:34px 0 22px}
+.pagehead .k{display:block;font-family:var(--f-ar);font-weight:700;font-size:1.6rem;line-height:1.5;color:var(--wine)}
+.pagehead h1{font-family:var(--f-title);font-weight:400;font-size:clamp(1.9rem,1.4rem + 1.8vw,2.7rem);line-height:1.1;color:var(--wine)}
+.pagehead p{color:var(--muted);margin-top:6px;max-width:44rem}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* Boutons et champs */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--wine);background:#fff;color:var(--wine);font-weight:600;font-size:.92rem;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .2s var(--ease),color .2s,transform .15s,box-shadow .2s}
+.btn:hover{background:var(--soft)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.fill{background:var(--wine);color:#fff}
+.btn.fill:hover{background:var(--wine-d);border-color:var(--wine-d);box-shadow:0 8px 20px rgba(122,42,47,.22)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:.85rem}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.ghost:hover{background:var(--soft)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.danger:hover{background:var(--bad-bg)}
+label{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:600;color:var(--wine)}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;padding:0 14px;font-size:.95rem;font-weight:400;color:var(--ink)}
+textarea{padding:12px 14px;min-height:96px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px rgba(122,42,47,.14)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.search{position:relative;min-width:240px;flex:1}
+.search input{padding-left:42px;border-radius:999px}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--soft2);gap:2px}
+.seg button{border:0;background:transparent;min-height:34px;padding:0 12px;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--wine);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.seg button.p[aria-pressed="true"]{background:var(--ok);color:#fff}
+.seg button.a[aria-pressed="true"]{background:var(--bad);color:#fff}
+.seg button.r[aria-pressed="true"]{background:var(--warn);color:#fff}
+
+/* Cartes */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;min-width:0}
+.card h2,.card h3{font-family:var(--f-title);font-weight:400;color:var(--wine)}
+.card h2{font-size:1.35rem;line-height:1.2}
+.card h3{font-size:1.1rem}
+.card .sub{color:var(--muted);font-size:.85rem}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:20px;min-width:0}
+
+/* Indicateurs */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpi span{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi b{font-family:var(--f-title);font-weight:400;font-size:2.2rem;line-height:1.1;color:var(--wine);font-variant-numeric:tabular-nums}
+.kpi small{color:var(--muted);font-size:.82rem}
+.kpi.alert b{color:var(--bad)}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0 10px;border-radius:999px;font-size:.75rem;font-weight:600;background:var(--soft2);color:var(--wine);white-space:nowrap}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.bad{background:var(--bad-bg);color:var(--bad)}
+.badge.mute{background:#EEE;color:#666}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+
+/* Tableaux */
+.tbl{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 14px;background:var(--soft);white-space:nowrap}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:middle}
+tr.click{cursor:pointer;transition:background-color .15s}
+tr.click:hover{background:var(--soft)}
+td.r,th.r{text-align:right}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--wine);color:#fff;font-weight:700;font-size:.85rem}
+.who b{display:block;color:var(--ink);font-weight:600}
+.who small{display:block;color:var(--muted);font-size:.8rem}
+
+/* Alertes */
+.alerts{display:flex;flex-direction:column;gap:10px}
+.alert{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--bad-bg);color:var(--ink);text-decoration:none;border:1px solid transparent;transition:border-color .2s}
+.alert:hover{border-color:var(--bad)}
+.alert.warn{background:var(--warn-bg)}
+.alert .ic{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;color:var(--bad);font-weight:700}
+.alert.warn .ic{color:var(--warn)}
+.alert b{display:block;font-weight:600}
+.alert small{color:var(--muted)}
+
+/* Fiche élève */
+.profile{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.profile .av{width:64px;height:64px;font-size:1.3rem}
+.profile h2{font-size:1.7rem}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.subtabs button{border:1.5px solid transparent;background:transparent;min-height:40px;padding:0 16px;border-radius:999px;color:var(--muted);font-weight:600;cursor:pointer}
+.subtabs button:hover{color:var(--wine);background:var(--soft)}
+.subtabs button[aria-selected="true"]{border-color:var(--wine);color:var(--wine);background:#fff}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:130px 1fr 54px;gap:12px;align-items:center;font-size:.88rem}
+.bar .track{height:10px;border-radius:99px;background:var(--soft2);overflow:hidden}
+.bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--wine),var(--red-l));transition:width .6s var(--ease)}
+.bar .fill.low{background:linear-gradient(90deg,#C2410C,var(--bad))}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;color:var(--wine)}
+.chart svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fact{padding:14px;border-radius:16px;background:var(--soft);text-align:center}
+.fact b{display:block;font-family:var(--f-title);font-weight:400;font-size:1.6rem;color:var(--wine);font-variant-numeric:tabular-nums}
+.fact span{font-size:.8rem;color:var(--muted)}
+.hint{font-size:.8rem;color:var(--muted);font-weight:400}
+
+/* Aperçu e-mail */
+.mail{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.mail-h{padding:14px 18px;background:var(--soft);font-size:.86rem;display:grid;gap:4px}
+.mail-h b{color:var(--wine)}
+.mail-b{padding:18px;white-space:pre-wrap;font-size:.92rem;line-height:1.6}
+.att{display:inline-flex;align-items:center;gap:10px;margin:0 18px 18px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:.85rem}
+.att i{width:30px;height:36px;border-radius:4px;background:var(--bad);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.62rem;font-weight:700}
+
+/* Vides et états */
+.empty{text-align:center;padding:40px 20px;color:var(--muted);border:1.5px dashed var(--line2);border-radius:var(--r);background:rgba(255,255,255,.6)}
+.empty b{display:block;font-family:var(--f-title);font-weight:400;font-size:1.3rem;color:var(--wine);margin-bottom:6px}
+.empty .btn{margin-top:16px}
+.gate{max-width:560px;margin:80px auto;text-align:center;padding:40px 28px}
+.gate .ar{font-size:3rem;line-height:1.4;color:var(--wine)}
+.gate h1{font-family:var(--f-title);font-weight:400;color:var(--wine);font-size:1.8rem;margin:8px 0 10px}
+.gate p{color:var(--muted)}
+.loading{display:flex;align-items:center;justify-content:center;gap:12px;padding:80px 0;color:var(--muted)}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--soft2);border-top-color:var(--wine);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Fenêtres */
+.overlay{position:fixed;inset:0;z-index:70;background:rgba(62,12,13,.45);display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 30px) max(16px,env(safe-area-inset-right,0px)) 30px max(16px,env(safe-area-inset-left,0px));overflow-y:auto;animation:fade .2s ease-out}
+.modal{width:min(760px,100%);background:#fff;border-radius:26px;box-shadow:0 30px 70px rgba(0,0,0,.3);animation:pop .3s var(--ease)}
+.modal.sm{width:min(460px,100%)}
+.modal-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 24px 0}
+.modal-h h2{font-family:var(--f-title);font-weight:400;font-size:1.45rem;color:var(--wine)}
+.modal-b{padding:20px 24px;display:flex;flex-direction:column;gap:16px}
+.modal-f{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:0 24px 22px}
+.x{width:40px;height:40px;border-radius:50%;border:0;background:transparent;font-size:1.5rem;color:var(--wine);cursor:pointer}
+.x:hover{background:var(--soft)}
+.err{color:var(--bad);font-size:.84rem;font-weight:600;min-height:1.2em}
+.rows{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;padding-right:4px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--soft)}
+.row .who b{font-size:.9rem}
+.row-ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.row input.note{width:84px;min-height:38px;text-align:center}
+.row input.com{width:200px;min-height:38px}
+.chk{flex-direction:row;align-items:center;gap:8px;font-weight:500;color:var(--ink);font-size:.82rem}
+.chk input{width:18px;height:18px;min-height:0;accent-color:var(--wine)}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+
+/* Notifications */
+.toasts{position:fixed;z-index:90;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(92vw,520px)}
+.toast{pointer-events:auto;background:var(--wine-x);color:#fff;padding:12px 18px;border-radius:14px;font-size:.9rem;box-shadow:0 14px 30px rgba(0,0,0,.25);animation:pop .3s var(--ease)}
+.toast.bad{background:var(--bad)}
+
+footer{margin-top:60px;padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--wine)}
+
+/* Tablette */
+@media (max-width:1060px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pill a{padding:0 10px;font-size:.84rem}
+  .tab{width:160px;height:72px}.tab span{font-size:1.7rem}
+}
+/* Mobile */
+@media (max-width:820px){
+  .top-in{grid-template-columns:1fr auto 1fr;min-height:66px}
+  .pill{display:none}
+  .tab{grid-column:2;width:150px;height:66px}
+  .burger{display:grid;place-items:center;grid-column:3;justify-self:end;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--wine);background:#fff;cursor:pointer;position:relative}
+  .burger i{position:absolute;left:14px;right:14px;height:2px;border-radius:2px;background:var(--wine);transition:transform .2s,opacity .15s}
+  .burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:22px}.burger i:nth-child(3){top:28px}
+  .burger[aria-expanded="true"] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .mnav{display:flex;flex-direction:column;gap:2px;position:absolute;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));top:calc(100% + 6px);padding:8px;border-radius:22px;background:#fff;border:1.5px solid var(--wine);box-shadow:0 20px 40px rgba(94,26,28,.2);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility 0s linear .2s}
+  .mnav.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .mnav a{display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:14px;color:var(--wine);text-decoration:none;font-weight:500}
+  .mnav a[aria-current="page"]{background:var(--wine);color:#fff}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:14px}.kpi b{font-size:1.8rem}
+  .grid2,.grid3,.facts{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .row-ctrl{justify-content:flex-start}
+  .row input.com{width:100%}
+  .bar{grid-template-columns:96px 1fr 46px}
+  .tools .btn{flex:1}
+  .hide-m{display:none}
+  .modal-b,.modal-h,.modal-f{padding-left:18px;padding-right:18px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Connexion */
+.login{max-width:440px;margin:70px auto;padding:36px 30px;display:flex;flex-direction:column;gap:16px;text-align:left}
+.login .ar{text-align:center;font-size:3rem;line-height:1.4;color:var(--wine)}
+.login h1{font-family:var(--f-title);font-weight:400;color:var(--wine);font-size:1.8rem;text-align:center}
+.login > p{color:var(--muted);text-align:center}
+.pw{position:relative}
+.pw input{padding-right:96px}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--wine);font-weight:600;font-size:.82rem;cursor:pointer;padding:8px 10px;border-radius:10px}
+.pw button:hover{background:var(--soft)}
+.linkbtn{border:0;background:none;color:var(--wine);font-weight:600;text-decoration:underline;cursor:pointer;padding:6px;align-self:center}
+.ok-msg{color:var(--ok);font-size:.86rem;font-weight:600;min-height:1.2em}
+.steps{text-align:left;margin:16px 0 0;padding-left:20px;color:var(--ink)}
+.steps li{margin:6px 0}
+.who-chip{font-weight:600;color:var(--wine)}
+.status-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:.9rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <nav class="pill left" aria-label="Mon espace">
+      <a href="#apercu" data-r="apercu">Aperçu</a><a href="#notes" data-r="notes">Mes notes</a><a href="#presences" data-r="presences">Présences</a>
+    </nav>
+    <a class="tab" href="index.html" aria-label="Retour au site Mouallimatii"><span lang="ar">مُعَلِّمَتِي</span></a>
+    <nav class="pill right" aria-label="Mon espace, suite">
+      <a href="#devoirs" data-r="devoirs">Devoirs</a><a href="#bilan" data-r="bilan">Mon bilan</a><a href="#" data-act="logout">Se déconnecter</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Menu">
+    <a href="#apercu" data-r="apercu">Aperçu</a><a href="#notes" data-r="notes">Mes notes</a><a href="#presences" data-r="presences">Présences</a>
+    <a href="#devoirs" data-r="devoirs">Devoirs</a><a href="#bilan" data-r="bilan">Mon bilan</a>
+    <a href="#" data-act="logout">Se déconnecter</a>
+  </nav>
+</header>
+
+<main class="wrap" id="view" aria-live="polite">
+  <div class="loading"><span class="spin"></span>Chargement de votre espace…</div>
+</main>
+
+<footer><div class="wrap"><span>Mouallimatii · Espace élève<span id="acct" hidden> · connectée : <span class="who-chip" id="who-chip"></span> · <button type="button" class="linkbtn" data-act="logout" style="padding:0">Se déconnecter</button></span></span><a href="index.html">← Retour au site Mouallimatii</a></div></footer>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script type="module">
+/* ============================================================
+   CONFIGURATION À COMPLÉTER : la même que dans suivi.html
+   ============================================================ */
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+const FIREBASE_SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
+
+/* ============================================================
+   Outils
+   ============================================================ */
+const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const isoLocal = (d=new Date()) => { const z=d.getTimezoneOffset()*60000; return new Date(d-z).toISOString().slice(0,10); };
+const daysAgo = n => isoLocal(new Date(Date.now()-n*864e5));
+const fmtDate = s => s ? new Date(s+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}) : '—';
+const fmtShort = s => s ? new Date(s+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'}) : '—';
+const n1 = v => (v==null || isNaN(v)) ? '—' : (Math.round(v*10)/10).toLocaleString('fr-FR');
+const pct = v => (v==null || isNaN(v)) ? '—' : Math.round(v*100) + ' %';
+const fullName = e => `${e.prenom||''} ${e.nom||''}`.trim();
+const initials = e => ((e.prenom||'?')[0] + (e.nom||'')[0]||'').toUpperCase();
+const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const avg = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
+const frList = a => a.length < 2 ? (a[0]||'') : a.slice(0,-1).join(', ') + ' et ' + a[a.length-1];
+const wavg = a => { const w=a.reduce((s,x)=>s+x.w,0); return w ? a.reduce((s,x)=>s+x.v*x.w,0)/w : null; };
+function toast(msg, bad=false){
+  const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = msg;
+  $('#toasts').appendChild(t); setTimeout(()=>t.remove(), 4200);
+}
+function showErr(id, msg, focus){ $('#'+id).textContent = msg; const f = typeof focus === 'string' ? $(focus) : focus; f && f.focus(); return false; }
+
+/* ============================================================
+   État
+   ============================================================ */
+let fb = null, auth = null, fs = null, user = null, unsub = null, D = null, mode = 'boot', authTab = 'login';
+
+/* ============================================================
+   Démarrage
+   ============================================================ */
+async function boot(){
+  if(!FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.projectId) return gate('setup');
+  try{
+    const [a, b, c] = await Promise.all(['firebase-app.js','firebase-auth.js','firebase-firestore.js'].map(f => import(FIREBASE_SDK + f)));
+    fb = {...a, ...b, ...c};
+  }catch(e){ return gate('offline'); }
+  const app = fb.initializeApp(FIREBASE_CONFIG);
+  auth = fb.getAuth(app); fs = fb.getFirestore(app);
+  fb.onAuthStateChanged(auth, u => { user = u; stop(); if(!u) return gate('auth'); if(!u.emailVerified) return gate('verify'); start(); });
+}
+function stop(){ if(unsub){ try{ unsub(); }catch(e){} unsub = null; } D = null; }
+function start(){
+  mode = 'loading'; showChrome(true); render();
+  const key = String(user.email || '').trim().toLowerCase();
+  unsub = fb.onSnapshot(fb.doc(fs, 'dossiers', key), snap => {
+    if(!snap.exists()){ D = null; return gate('pending'); }
+    D = snap.data(); mode = 'app'; showChrome(true); render();
+  }, err => { stop(); gate(err && err.code === 'permission-denied' ? 'denied' : 'error'); });
+}
+function showChrome(on){
+  $$('.pill,.burger').forEach(el => el.style.visibility = on && mode === 'app' ? '' : 'hidden');
+  $('#acct').hidden = !user; $('#who-chip').textContent = user ? user.email : '';
+}
+
+/* ============================================================
+   Écrans de connexion
+   ============================================================ */
+const LOGO = '<div class="ar" lang="ar">مُعَلِّمَتِي</div>';
+function gate(kind){
+  mode = 'gate'; closeMenu(); showChrome(false);
+  const v = $('#view');
+  if(kind === 'auth'){
+    const login = authTab === 'login';
+    v.innerHTML = `<form class="card login" id="auth-form" novalidate>${LOGO}<h1>Espace élève</h1>
+      <div class="seg" role="tablist" style="align-self:center"><button type="button" role="tab" data-tab-auth="login" aria-pressed="${login}">Se connecter</button><button type="button" role="tab" data-tab-auth="signup" aria-pressed="${!login}">Créer mon compte</button></div>
+      <p>${login ? 'Connectez-vous pour voir vos notes, vos présences, vos devoirs et votre bilan.' : "Utilisez <b>la même adresse e-mail</b> que celle donnée à votre enseignante. Vous recevrez un lien pour la confirmer."}</p>
+      <label for="au-mail">Adresse e-mail<input id="au-mail" type="email" autocomplete="${login ? 'username' : 'email'}" required></label>
+      <label for="au-pw">Mot de passe${login ? '' : ' (8 caractères minimum)'}<span class="pw"><input id="au-pw" type="password" autocomplete="${login ? 'current-password' : 'new-password'}" required><button type="button" id="au-show" aria-pressed="false">Afficher</button></span></label>
+      ${login ? '' : '<label for="au-pw2">Confirmez le mot de passe<input id="au-pw2" type="password" autocomplete="new-password" required></label>'}
+      <p class="err" id="au-err" role="alert"></p><p class="ok-msg" id="au-ok" role="status"></p>
+      <button class="btn fill" type="submit" id="au-btn">${login ? 'Se connecter' : 'Créer mon compte'}</button>
+      ${login ? '<button class="linkbtn" type="button" id="au-forgot">Mot de passe oublié ?</button>' : ''}</form>`;
+    $('#au-mail').focus(); return;
+  }
+  const M = {
+    setup:["Configuration à terminer", "Cette page n'est pas encore reliée à Firebase. Collez la configuration du projet dans <b>FIREBASE_CONFIG</b>, en haut du script d'espace-eleve.html (la même que dans suivi.html)."],
+    offline:["Connexion impossible", "Les outils de connexion n'ont pas pu se charger. Vérifiez votre connexion internet puis rechargez la page."],
+    verify:["Confirmez votre adresse e-mail", `Un lien de confirmation a été envoyé à <b>${esc(user && user.email)}</b>. Ouvrez-le (pensez à vérifier les courriers indésirables), puis revenez ici.
+      <div class="tools" style="justify-content:center;margin-top:20px"><button class="btn fill" data-act="verified">J'ai confirmé mon adresse</button><button class="btn" data-act="resend">Renvoyer le lien</button></div>
+      <p class="err" id="vf-err" role="alert" style="margin-top:12px"></p><p class="ok-msg" id="vf-ok" role="status"></p>
+      <button class="linkbtn" data-act="logout" style="margin-top:6px">Utiliser une autre adresse</button>`],
+    pending:["Votre espace n'est pas encore ouvert", `Aucun espace n'est relié à <b>${esc(user && user.email)}</b> pour le moment.<br><br>Votre espace s'ouvre quand votre enseignante vous a inscrite avec <b>cette même adresse e-mail</b>. Si vous lui avez donné une autre adresse, reconnectez-vous avec celle-ci, ou écrivez-lui sur Instagram ou Telegram (@mouallimatii).
+      <div class="tools" style="justify-content:center;margin-top:20px"><button class="btn" data-act="logout">Se connecter avec une autre adresse</button></div>`],
+    denied:["Accès impossible", `Le compte <b>${esc(user && user.email)}</b> ne peut pas ouvrir cet espace. Vérifiez que l'adresse est confirmée, puis réessayez.<div class="tools" style="justify-content:center;margin-top:20px"><button class="btn fill" data-act="retry">Réessayer</button><button class="btn" data-act="logout">Se déconnecter</button></div>`],
+    error:["Données indisponibles", `Votre espace n'a pas pu être chargé. Vérifiez votre connexion internet.<div class="tools" style="justify-content:center;margin-top:20px"><button class="btn fill" data-act="retry">Réessayer</button></div>`]
+  }[kind];
+  v.innerHTML = `<div class="card gate">${LOGO}<h1>${M[0]}</h1><div style="color:var(--muted)">${M[1]}</div></div>`;
+  if(user) $('#acct').hidden = false;
+}
+const AUTH_ERR = c => ({'auth/invalid-credential':"E-mail ou mot de passe incorrect.", 'auth/wrong-password':"E-mail ou mot de passe incorrect.", 'auth/user-not-found':"E-mail ou mot de passe incorrect.",
+  'auth/invalid-email':"L'adresse e-mail n'est pas valide (exemple : prenom@gmail.com).", 'auth/email-already-in-use':"Un compte existe déjà avec cette adresse. Connectez-vous, ou utilisez « Mot de passe oublié ? ».",
+  'auth/weak-password':"Choisissez un mot de passe d'au moins 8 caractères.", 'auth/too-many-requests':"Trop de tentatives. Patientez quelques minutes puis réessayez.",
+  'auth/network-request-failed':"Pas de connexion internet. Vérifiez votre réseau.", 'auth/user-disabled':"Ce compte a été désactivé."}[c] || "L'opération n'a pas abouti. Réessayez.");
+async function submitAuth(ev){
+  ev.preventDefault();
+  const mail = $('#au-mail').value.trim(), pw = $('#au-pw').value, btn = $('#au-btn'), login = authTab === 'login';
+  $('#au-ok').textContent = '';
+  if(!mail || !$('#au-mail').checkValidity()) return showErr('au-err', "Entrez votre adresse e-mail (exemple : prenom@gmail.com).", '#au-mail');
+  if(!pw) return showErr('au-err', 'Entrez votre mot de passe.', '#au-pw');
+  if(!login){
+    if(pw.length < 8) return showErr('au-err', "Choisissez un mot de passe d'au moins 8 caractères.", '#au-pw');
+    if(pw !== $('#au-pw2').value) return showErr('au-err', 'Les deux mots de passe ne sont pas identiques.', '#au-pw2');
+  }
+  $('#au-err').textContent = ''; btn.disabled = true; btn.textContent = login ? 'Connexion…' : 'Création du compte…';
+  try{
+    if(login) await fb.signInWithEmailAndPassword(auth, mail, pw);
+    else { const cred = await fb.createUserWithEmailAndPassword(auth, mail, pw); await fb.sendEmailVerification(cred.user); }
+  }catch(e){ btn.disabled = false; btn.textContent = login ? 'Se connecter' : 'Créer mon compte'; showErr('au-err', AUTH_ERR(e && e.code), e && /email/.test(e.code||'') ? '#au-mail' : '#au-pw'); }
+}
+
+/* ============================================================
+   Calculs à partir du dossier
+   ============================================================ */
+const notesVal = () => (D.notes || []).filter(n => typeof n.note === 'number' && !n.absente).map(n => ({...n, v: n.note / (n.sur || 20) * 20, w: n.coef || 1}));
+function presStats(){
+  const rows = (D.presences || []).slice().sort((a, b) => b.date.localeCompare(a.date)), c = {present:0, absent:0, retard:0, justif:0};
+  rows.forEach(r => { c[r.statut] = (c[r.statut] || 0) + 1; if(r.statut === 'absent' && r.justifie) c.justif++; });
+  return {rows, ...c, total: rows.length, taux: rows.length ? (c.present + c.retard) / rows.length : null};
+}
+function devoirsList(){
+  const t = isoLocal();
+  return (D.devoirs || []).map(d => { let etat = d.statut || 'attendu'; if(etat === 'attendu' && d.echeance && d.echeance < t) etat = 'non_rendu'; return {...d, etat}; });
+}
+function devStats(){
+  const l = devoirsList(), c = {rendu:0, en_retard:0, non_rendu:0, attendu:0, dispense:0};
+  l.forEach(x => c[x.etat] = (c[x.etat] || 0) + 1);
+  return {list: l, ...c, dus: l.length - c.attendu - c.dispense};
+}
+const seuil = () => typeof D.seuilMoyenne === 'number' ? D.seuilMoyenne : 10;
+const etatBadge = e => ({rendu:'<span class="badge ok">Rendu</span>', en_retard:'<span class="badge warn">Rendu en retard</span>', non_rendu:'<span class="badge bad">Non rendu</span>', attendu:'<span class="badge mute">À rendre</span>', dispense:'<span class="badge mute">Dispensée</span>'}[e]);
+const statutBadge = s => ({present:'<span class="badge ok">Présente</span>', absent:'<span class="badge bad">Absente</span>', retard:'<span class="badge warn">En retard</span>'}[s] || '');
+const daysLeft = d => Math.round((new Date(d + 'T12:00') - new Date(isoLocal() + 'T12:00')) / 864e5);
+const leftLabel = d => { const n = daysLeft(d); return n < 0 ? 'Date passée' : n === 0 ? "Aujourd'hui" : n === 1 ? 'Demain' : `Dans ${n} jours`; };
+
+/* ============================================================
+   Pages
+   ============================================================ */
+const head = (ar, t, sub, tools = '') => `<div class="pagehead"><div><span class="k" lang="ar">${ar}</span><h1>${t}</h1>${sub ? `<p>${sub}</p>` : ''}</div><div class="tools">${tools}</div></div>`;
+function route(){ return (location.hash || '').slice(1) || 'apercu'; }
+function render(){
+  if(mode === 'loading'){ $('#view').innerHTML = '<div class="loading"><span class="spin"></span>Chargement de votre espace…</div>'; return; }
+  if(mode !== 'app' || !D) return;
+  const r = route();
+  $$('[data-r]').forEach(a => { if(a.dataset.r === r) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $('#view').innerHTML = ({apercu: pApercu, notes: pNotes, presences: pPresences, devoirs: pDevoirs, bilan: pBilan}[r] || pApercu)();
+}
+addEventListener('hashchange', () => { window.scrollTo(0, 0); closeMenu(); render(); });
+
+function evoChart(){
+  const ns = notesVal().sort((a, b) => a.date.localeCompare(b.date));
+  if(ns.length < 2) return `<p class="sub">La courbe de vos résultats apparaît à partir de deux notes.</p>`;
+  const W = 640, H = 220, P = {l:34, r:14, t:14, b:28}, iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const X = i => P.l + i / (ns.length - 1) * iw, Y = v => P.t + ih - v / 20 * ih;
+  const run = []; ns.forEach((n, i) => run.push(wavg(ns.slice(0, i + 1))));
+  const path = a => a.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  const grid = [0,5,10,15,20].map(v => `<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(122,42,47,.12)"/><text x="${P.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#86595C">${v}</text>`).join('');
+  const step = Math.max(1, Math.ceil(ns.length / 6));
+  const labels = ns.map((n, i) => i % step === 0 || i === ns.length - 1 ? `<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#86595C">${esc(fmtShort(n.date))}</text>` : '').join('');
+  const area = `${path(ns.map(n => n.v))} L${X(ns.length-1)},${P.t+ih} L${X(0)},${P.t+ih} Z`;
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution de vos notes sur 20">${grid}
+    <path d="${area}" fill="rgba(122,42,47,.08)"/><path d="${path(ns.map(n => n.v))}" fill="none" stroke="#7A2A2F" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="${path(run)}" fill="none" stroke="#DB3F3F" stroke-width="2" stroke-dasharray="6 4"/>
+    ${ns.map((n, i) => `<circle cx="${X(i)}" cy="${Y(n.v)}" r="${i === ns.length-1 ? 5 : 3.5}" fill="${i === ns.length-1 ? '#7A2A2F' : '#fff'}" stroke="#7A2A2F" stroke-width="2"><title>${esc(n.titre || n.matiere)} · ${n1(n.v)}/20</title></circle>`).join('')}${labels}</svg>
+    <div class="legend"><span><i style="background:#7A2A2F"></i>Note de chaque évaluation (sur 20)</span><span><i style="background:#DB3F3F"></i>Moyenne cumulée</span></div></div>`;
+}
+const barsHTML = () => { const e = Object.entries(D.parMatiere || {}); return e.length ? `<div class="bars">${e.map(([k, x]) => `<div class="bar"><span>${esc(k)}</span><div class="track"><div class="fill ${x.moy < seuil() ? 'low' : ''}" style="width:${x.moy/20*100}%"></div></div><b>${n1(x.moy)}</b></div>`).join('')}</div>` : '<p class="sub">Pas encore de note.</p>'; };
+
+function pApercu(){
+  const p = presStats(), d = devStats(), next = d.list.filter(x => x.etat === 'attendu').sort((a, b) => a.echeance.localeCompare(b.echeance));
+  return head('أهلاً', `Bonjour ${esc(D.prenom)} !`, `${esc(D.formation)}${D.niveau ? ' · ' + esc(D.niveau) : ''}${D.enseignante ? ' · avec ' + esc(D.enseignante) : ''}`) + `
+  <div class="kpis">
+    <div class="kpi"><span>Moyenne générale</span><b>${n1(D.moyenne)}</b><small>${notesVal().length} note(s), sur 20</small></div>
+    <div class="kpi"><span>Présence</span><b>${pct(p.taux)}</b><small>${p.absent} absence(s) · ${p.retard} retard(s)</small></div>
+    <div class="kpi"><span>Devoirs rendus</span><b>${d.dus ? `${d.rendu + d.en_retard}/${d.dus}` : '—'}</b><small>${d.non_rendu ? d.non_rendu + ' non rendu(s)' : 'tout est à jour'}</small></div>
+    <div class="kpi"><span>Prochain devoir</span><b style="font-size:1.5rem;line-height:1.4">${next.length ? esc(leftLabel(next[0].echeance)) : '—'}</b><small>${next.length ? esc(next[0].titre) : 'aucun devoir à rendre'}</small></div>
+  </div>
+  <div class="layout">
+    <div class="stack">
+      <div class="card"><div class="cardhead"><h2>Évolution de mes résultats</h2><a class="btn sm" href="#notes">Toutes mes notes</a></div>${evoChart()}</div>
+      <div class="card"><div class="cardhead"><h2>Par matière</h2></div>${barsHTML()}</div>
+    </div>
+    <div class="stack">
+      <div class="card"><div class="cardhead"><h2>Devoirs à rendre</h2><a class="btn sm" href="#devoirs">Tous mes devoirs</a></div>
+        ${next.length ? `<div class="alerts">${next.slice(0, 5).map(x => `<a class="alert warn" href="#devoirs"><span class="ic">✎</span><span><b>${esc(x.titre)}</b><small>${esc(leftLabel(x.echeance))} · ${fmtDate(x.echeance)}${x.matiere ? ' · ' + esc(x.matiere) : ''}</small></span></a>`).join('')}</div>` : '<p class="sub">Aucun devoir à rendre pour le moment.</p>'}</div>
+      <div class="card"><div class="cardhead"><h2>Mon bilan</h2></div>
+        ${D.bilan ? `<p class="sub">${D.bilan.periode ? esc(D.bilan.periode) + ' · ' : ''}Votre enseignante a partagé votre bilan.</p><a class="btn fill sm" href="#bilan" style="margin-top:12px">Lire mon bilan</a>` : '<p class="sub">Votre bilan apparaîtra ici quand votre enseignante le partagera.</p>'}</div>
+    </div>
+  </div>`;
+}
+function pNotes(){
+  const rows = (D.notes || []).slice().sort((a, b) => b.date.localeCompare(a.date)), e = Object.entries(D.parMatiere || {});
+  return head('درجاتي', 'Mes notes', `Moyenne générale : <b class="num">${n1(D.moyenne)}/20</b>, calculée avec les coefficients.`) +
+  (e.length ? `<div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:20px">${e.map(([k, x]) => `<div class="fact"><b>${n1(x.moy)}</b><span>${esc(k)} · ${x.n} note(s)</span></div>`).join('')}</div>` : '') +
+  (rows.length ? `<div class="tbl"><table><thead><tr><th>Date</th><th>Évaluation</th><th>Matière</th><th class="r">Note</th><th class="r hide-m">Coef.</th><th>Appréciation</th></tr></thead><tbody>
+    ${rows.map(n => `<tr><td class="num">${fmtDate(n.date)}</td><td>${esc(n.titre)}</td><td>${esc(n.matiere)}</td><td class="r num">${n.absente ? '<span class="badge mute">Absente</span>' : typeof n.note === 'number' ? `<b>${n1(n.note)}</b>/${n.sur || 20}` : '—'}</td><td class="r num hide-m">${n.coef || 1}</td><td>${esc(n.appreciation)}</td></tr>`).join('')}</tbody></table></div>`
+  : `<div class="empty"><b>Pas encore de note</b>Vos notes apparaîtront ici après votre première évaluation.</div>`);
+}
+function pPresences(){
+  const p = presStats();
+  return head('حضوري', 'Mes présences', `${p.total} séance(s) relevée(s).`) + `
+  <div class="facts" style="margin-bottom:20px"><div class="fact"><b>${pct(p.taux)}</b><span>de présence</span></div><div class="fact"><b>${p.absent}</b><span>absence(s), dont ${p.justif} justifiée(s)</span></div><div class="fact"><b>${p.retard}</b><span>retard(s)</span></div></div>
+  ${p.rows.length ? `<div class="tbl"><table><thead><tr><th>Date</th><th class="hide-m">Séance</th><th>Statut</th><th>Commentaire</th></tr></thead><tbody>${p.rows.map(r => `<tr><td class="num">${fmtDate(r.date)}</td><td class="hide-m">${esc(r.formation)}</td><td>${statutBadge(r.statut)}${r.statut === 'absent' && r.justifie ? ' <span class="badge">Justifiée</span>' : ''}</td><td>${esc(r.commentaire)}</td></tr>`).join('')}</tbody></table></div>`
+  : `<div class="empty"><b>Aucune séance relevée</b>Votre historique de présence apparaîtra ici.</div>`}`;
+}
+function pDevoirs(){
+  const d = devStats(), todo = d.list.filter(x => x.etat === 'attendu').sort((a, b) => a.echeance.localeCompare(b.echeance)), done = d.list.filter(x => x.etat !== 'attendu');
+  const card = x => `<div class="card" style="padding:18px 20px"><div class="cardhead" style="margin-bottom:8px"><div><h3>${esc(x.titre)}</h3><p class="sub">${x.matiere ? esc(x.matiere) + ' · ' : ''}donné le ${fmtDate(x.donneLe)} · à rendre le <b>${fmtDate(x.echeance)}</b></p></div>${x.etat === 'attendu' ? `<span class="badge ${daysLeft(x.echeance) <= 2 ? 'warn' : ''}">${esc(leftLabel(x.echeance))}</span>` : etatBadge(x.etat)}</div>${x.consigne ? `<p style="white-space:pre-wrap">${esc(x.consigne)}</p>` : ''}${x.commentaire ? `<p class="sub" style="margin-top:8px"><b>Commentaire de l'enseignante :</b> ${esc(x.commentaire)}</p>` : ''}</div>`;
+  return head('واجباتي', 'Mes devoirs', `${d.rendu + d.en_retard} rendu(s) sur ${d.dus} à date · ${todo.length} à rendre.`) +
+  (d.list.length ? `<div class="stack"><h2 class="sr">À rendre</h2>${todo.length ? todo.map(card).join('') : '<div class="empty" style="padding:24px"><b>Rien à rendre</b>Vous êtes à jour.</div>'}
+    ${done.length ? `<h2 style="font-family:var(--f-title);font-weight:400;color:var(--wine);font-size:1.4rem;margin-top:12px">Devoirs passés</h2>${done.map(card).join('')}` : ''}</div>`
+  : `<div class="empty"><b>Aucun devoir</b>Les devoirs donnés par votre enseignante apparaîtront ici.</div>`);
+}
+function pBilan(){
+  const B = D.bilan;
+  if(!B) return head('تقييمي', 'Mon bilan', '') + `<div class="empty"><b>Votre bilan n'est pas encore disponible</b>Il apparaîtra ici quand votre enseignante le partagera avec vous.</div>`;
+  const p = presStats(), d = devStats();
+  const sec = (t, v) => `<div class="card"><h2>${t}</h2><p style="margin-top:10px;white-space:pre-wrap">${v ? esc(v) : '<span class="sub">Non renseigné.</span>'}</p></div>`;
+  return head('تقييمي', 'Mon bilan', `${B.periode ? esc(B.periode) + ' · ' : ''}${B.updatedAt ? 'mis à jour le ' + new Date(B.updatedAt).toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'}) : ''}`, `<button class="btn fill" data-act="pdf">Télécharger mon bilan (PDF)</button>`) + `
+  <div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:20px">
+    <div class="fact"><b>${n1(D.moyenne)}</b><span>moyenne générale /20</span></div>
+    <div class="fact"><b>${pct(p.taux)}</b><span>de présence</span></div>
+    <div class="fact"><b>${d.dus ? `${d.rendu + d.en_retard}/${d.dus}` : '—'}</b><span>devoirs rendus</span></div>
+  </div>
+  <div class="layout" style="grid-template-columns:repeat(2,minmax(0,1fr))">${sec("Appréciation de l'enseignante", B.appreciation)}${sec('Objectifs de progression', B.objectifs)}${sec('Points forts', B.pointsForts)}${sec('À travailler', B.difficultes)}</div>`;
+}
+
+/* ============================================================
+   Bilan PDF
+   ============================================================ */
+const mctx = document.createElement('canvas').getContext('2d');
+const FONTCSS = {F1: s => `${s}px Helvetica, Arial, "Liberation Sans", sans-serif`, F2: s => `bold ${s}px Helvetica, Arial, "Liberation Sans", sans-serif`, F3: s => `italic ${s}px Times, "Times New Roman", "Liberation Serif", serif`};
+const measure = (t, f, s) => { mctx.font = FONTCSS[f](s); return mctx.measureText(t).width; };
+const W1252 = {'€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'˜':152,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159};
+function to1252(str){ let o=''; for(const ch of String(str).normalize('NFC')){ const c = ch.charCodeAt(0); if(W1252[ch]) o += String.fromCharCode(W1252[ch]); else if(ch === ' ' || ch === ' ') o += ' '; else if(c < 256 && !(c >= 127 && c < 160) && (c >= 32 || c === 10)) o += ch; else if(c >= 0x600 && c <= 0x6FF) o += ''; else o += '?'; } return o; }
+const pstr = s => '(' + to1252(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/\n/g,' ') + ')';
+class MiniPDF{
+  constructor(title){ this.W = 595.28; this.H = 841.89; this.pages = []; this.title = title; this.add(); }
+  add(){ this.ops = []; this.pages.push(this.ops); }
+  c(rgb){ return rgb.map(v => (v/255).toFixed(3)).join(' '); }
+  text(x, y, s, o={}){ const f = o.font || 'F1', z = o.size || 10; let xx = x; const w = measure(s, f, z); if(o.align === 'right') xx = x - w; if(o.align === 'center') xx = x - w/2;
+    this.ops.push(`BT /${f} ${z} Tf ${this.c(o.color || [74,30,33])} rg ${xx.toFixed(2)} ${(this.H - y).toFixed(2)} Td ${pstr(s)} Tj ET`); }
+  rect(x, y, w, h, rgb, r=0){ if(!r){ this.ops.push(`${this.c(rgb)} rg ${x.toFixed(2)} ${(this.H-y-h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`); return; }
+    const k = .5523*r, X = x, Y = this.H - y - h; this.ops.push(`${this.c(rgb)} rg ${X+r} ${Y} m ${X+w-r} ${Y} l ${X+w-r+k} ${Y} ${X+w} ${Y+r-k} ${X+w} ${Y+r} c ${X+w} ${Y+h-r} l ${X+w} ${Y+h-r+k} ${X+w-r+k} ${Y+h} ${X+w-r} ${Y+h} c ${X+r} ${Y+h} l ${X+r-k} ${Y+h} ${X} ${Y+h-r+k} ${X} ${Y+h-r} c ${X} ${Y+r} l ${X} ${Y+r-k} ${X+r-k} ${Y} ${X+r} ${Y} c f`); }
+  line(x1, y1, x2, y2, rgb, w=.6){ this.ops.push(`${this.c(rgb)} RG ${w} w ${x1.toFixed(2)} ${(this.H-y1).toFixed(2)} m ${x2.toFixed(2)} ${(this.H-y2).toFixed(2)} l S`); }
+  bytes(){
+    const objs = []; objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+    ['Helvetica','Helvetica-Bold','Times-Italic'].forEach((n,i) => objs[3+i] = `<< /Type /Font /Subtype /Type1 /BaseFont /${n} /Encoding /WinAnsiEncoding >>`);
+    objs[6] = `<< /Title ${pstr(this.title)} /Producer (Mouallimatii) /Creator (Mouallimatii - Espace eleve) >>`;
+    let id = 7; const kids = [];
+    this.pages.forEach(ops => { const content = ops.join('\n'), pid = id++, cid = id++; kids.push(`${pid} 0 R`);
+      objs[pid] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${this.W} ${this.H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents ${cid} 0 R >>`;
+      objs[cid] = `<< /Length ${content.length} >>\nstream\n${content}\nendstream`; });
+    objs[2] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+    let out = '%PDF-1.4\n%âãÏÓ\n'; const offs = [];
+    for(let i = 1; i < id; i++){ offs[i] = out.length; out += `${i} 0 obj\n${objs[i]}\nendobj\n`; }
+    const xref = out.length;
+    out += `xref\n0 ${id}\n0000000000 65535 f \n` + offs.slice(1).map(o => String(o).padStart(10,'0') + ' 00000 n \n').join('') + `trailer\n<< /Size ${id} /Root 1 0 R /Info 6 0 R >>\nstartxref\n${xref}\n%%EOF`;
+    return Uint8Array.from(out, ch => ch.charCodeAt(0) & 255);
+  }
+}
+function wrapText(t, f, z, maxW){
+  const lines = []; String(t||'').split('\n').forEach(par => { const words = par.split(/\s+/).filter(Boolean); let cur = '';
+    if(!words.length){ lines.push(''); return; }
+    words.forEach(w => { const test = cur ? cur + ' ' + w : w; if(measure(test, f, z) <= maxW*.97) cur = test; else { if(cur) lines.push(cur); cur = w; } }); lines.push(cur); });
+  return lines;
+}
+function buildPDF(){
+  const B = D.bilan || {}, p = presStats(), d = devStats(), name = `${D.prenom} ${D.nom}`.trim();
+  const doc = new MiniPDF(`Bilan - ${name}`), M = 48, CW = doc.W - 2*M, WINE = [122,42,47], RED = [164,6,6], INK = [74,30,33], MUT = [134,89,92], SOFT = [251,240,239];
+  let y = 0;
+  const header = first => { doc.rect(0, 0, doc.W, first ? 118 : 54, WINE); doc.text(M, first ? 46 : 33, 'Mouallimatii', {font:'F2', size: first ? 24 : 14, color:[255,255,255]}); doc.text(doc.W - M, first ? 46 : 33, first ? 'Bilan individuel' : name, {font:'F3', size: first ? 16 : 11, color:[241,185,180], align:'right'});
+    if(first){ doc.text(M, 70, 'Apprendre, comprendre et progresser en langue arabe', {size:9.5, color:[241,185,180]}); doc.text(M, 98, name, {font:'F2', size:18, color:[255,255,255]}); doc.text(doc.W - M, 98, `Édité le ${new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}`, {size:9.5, color:[255,255,255], align:'right'}); }
+    y = first ? 146 : 84; };
+  const ensure = h => { if(y + h > doc.H - 60){ doc.add(); header(false); } };
+  const title = t => { ensure(40); doc.text(M, y, t, {font:'F2', size:12.5, color:WINE}); doc.line(M, y + 7, M + CW, y + 7, [230,200,198], .8); y += 24; };
+  const para = (t, empty = 'Non renseigné.') => { const ok = t && t.trim(); wrapText(ok ? t : empty, ok ? 'F1' : 'F3', 10.5, CW).forEach(l => { ensure(16); doc.text(M, y, l, {size:10.5, font: ok ? 'F1' : 'F3', color: ok ? INK : MUT}); y += 15; }); y += 10; };
+  header(true);
+  doc.text(M, y, [D.formation, D.niveau, B.periode].filter(Boolean).join('  ·  '), {size:10.5, color:MUT}); y += 16;
+  if(D.enseignante){ doc.text(M, y, `Enseignante : ${D.enseignante}`, {size:10.5, color:MUT}); y += 16; }
+  y += 10;
+  const boxes = [[D.moyenne == null ? '—' : n1(D.moyenne) + ' /20', 'Moyenne générale'], [pct(p.taux), 'Taux de présence'], [d.dus ? `${d.rendu + d.en_retard}/${d.dus}` : '—', 'Devoirs rendus']];
+  const bw = (CW - 24) / 3; boxes.forEach((bx, i) => { const x = M + i*(bw + 12); doc.rect(x, y, bw, 62, SOFT, 10); doc.text(x + bw/2, y + 30, bx[0], {font:'F2', size:18, color:WINE, align:'center'}); doc.text(x + bw/2, y + 48, bx[1], {size:9, color:MUT, align:'center'}); });
+  y += 86;
+  title('Notes et moyennes');
+  const mats = Object.entries(D.parMatiere || {});
+  if(mats.length){ doc.text(M, y, 'Matière', {font:'F2', size:9, color:MUT}); doc.text(M + 170, y, 'Évaluations', {font:'F2', size:9, color:MUT}); doc.text(M + CW, y, 'Moyenne /20', {font:'F2', size:9, color:MUT, align:'right'}); y += 14;
+    mats.forEach(([k, x]) => { ensure(22); doc.text(M, y + 4, k, {size:10.5}); doc.text(M + 170, y + 4, String(x.n), {size:10.5, color:MUT}); const bx = M + 250, bwid = CW - 250 - 60; doc.rect(bx, y - 4, bwid, 8, [246,228,226], 4); doc.rect(bx, y - 4, Math.max(8, bwid * x.moy / 20), 8, x.moy < seuil() ? RED : WINE, 4); doc.text(M + CW, y + 4, n1(x.moy), {font:'F2', size:10.5, color: x.moy < seuil() ? RED : WINE, align:'right'}); y += 22; });
+    y += 6;
+  } else para('', 'Aucune note pour le moment.');
+  title('Assiduité'); para(`${p.total} séance(s) relevée(s) : ${p.present} présence(s), ${p.absent} absence(s) dont ${p.justif} justifiée(s), ${p.retard} retard(s).`);
+  title('Devoirs'); para(d.list.length ? `${d.rendu} rendu(s) à temps, ${d.en_retard} rendu(s) en retard, ${d.non_rendu} non rendu(s), ${d.attendu} à venir.` : '', 'Aucun devoir donné pour le moment.');
+  title('Points forts'); para(B.pointsForts);
+  title('Difficultés'); para(B.difficultes);
+  title("Appréciation de l'enseignante"); para(B.appreciation);
+  title('Objectifs de progression'); para(B.objectifs);
+  doc.pages.forEach((ops, i) => { doc.ops = ops; doc.line(M, doc.H - 40, doc.W - M, doc.H - 40, [230,200,198], .6); doc.text(M, doc.H - 24, 'Mouallimatii · Document personnel', {size:8.5, color:MUT}); doc.text(doc.W - M, doc.H - 24, `Page ${i+1} / ${doc.pages.length}`, {size:8.5, color:MUT, align:'right'}); });
+  return doc.bytes();
+}
+function downloadPDF(){
+  const name = `Bilan ${D.prenom} ${D.nom}`.trim().replace(/[\\/:*?"<>|]/g, '') + '.pdf';
+  const url = URL.createObjectURL(new Blob([buildPDF()], {type:'application/pdf'})), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+  toast('Bilan téléchargé.');
+}
+
+/* ============================================================
+   Événements
+   ============================================================ */
+document.addEventListener('click', async ev => {
+  const t = ev.target;
+  const tab = t.closest('[data-tab-auth]'); if(tab){ authTab = tab.dataset.tabAuth; gate('auth'); return; }
+  if(t.id === 'au-show'){ const i = $('#au-pw'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; t.textContent = on ? 'Masquer' : 'Afficher'; t.setAttribute('aria-pressed', on); return; }
+  if(t.id === 'au-forgot'){
+    const mail = $('#au-mail').value.trim(); $('#au-ok').textContent = '';
+    if(!mail || !$('#au-mail').checkValidity()) return showErr('au-err', "Entrez d'abord votre adresse e-mail, puis cliquez sur « Mot de passe oublié ? ».", '#au-mail');
+    try{ await fb.sendPasswordResetEmail(auth, mail); $('#au-err').textContent = ''; $('#au-ok').textContent = "Si un compte existe pour cette adresse, un e-mail pour choisir un nouveau mot de passe vient d'être envoyé."; }
+    catch(e){ showErr('au-err', AUTH_ERR(e && e.code), '#au-mail'); }
+    return;
+  }
+  const b = t.closest('[data-act]'); if(!b) return;
+  const a = b.dataset.act;
+  if(a === 'logout'){ ev.preventDefault(); closeMenu(); authTab = 'login'; if(auth) await fb.signOut(auth); }
+  else if(a === 'pdf') downloadPDF();
+  else if(a === 'retry'){ if(user){ stop(); start(); } }
+  else if(a === 'resend'){ try{ await fb.sendEmailVerification(user); $('#vf-err').textContent = ''; $('#vf-ok').textContent = 'Un nouveau lien vient de vous être envoyé.'; }catch(e){ $('#vf-ok').textContent = ''; $('#vf-err').textContent = AUTH_ERR(e && e.code); } }
+  else if(a === 'verified'){
+    b.disabled = true;
+    try{ await user.reload(); if(auth.currentUser && auth.currentUser.emailVerified){ user = auth.currentUser; await user.getIdToken(true); start(); } else { $('#vf-ok').textContent = ''; $('#vf-err').textContent = "Votre adresse n'est pas encore confirmée. Ouvrez le lien reçu par e-mail, puis réessayez."; b.disabled = false; } }
+    catch(e){ $('#vf-err').textContent = AUTH_ERR(e && e.code); b.disabled = false; }
+  }
+});
+document.addEventListener('submit', ev => { if(ev.target.id === 'auth-form') submitAuth(ev); });
+document.addEventListener('keydown', ev => { if(ev.key === 'Escape') closeMenu(); });
+const burger = $('#burger'), mnav = $('#mnav');
+function closeMenu(){ burger.setAttribute('aria-expanded', 'false'); mnav.classList.remove('open'); }
+burger.addEventListener('click', () => { const o = burger.getAttribute('aria-expanded') !== 'true'; burger.setAttribute('aria-expanded', o); mnav.classList.toggle('open', o); });
+
+boot();
+</script>
+</body>
+</html>
